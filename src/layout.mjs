@@ -37,7 +37,7 @@ const I = {
 export const icon = slug => `<svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">${I[slug] || ''}</svg>`;
 export const arrow = (cls = 'arr') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
 
-export function head(c, { title, desc, ogImg = 'hero-a', type = 'website', schema = [], noindex = false }) {
+export function head(c, { title, desc, ogImg = 'r-elektromerovy-rozvadec', type = 'website', schema = [], noindex = false }) {
   const canonical = company.domain + '/' + c.path;
   const full = title.includes('Málek') ? title : `${title} | Málek Elektro`;
   return `<!doctype html>
@@ -155,7 +155,7 @@ export function crumbs(c, items) {
 export const business = {
   '@context': 'https://schema.org', '@type': 'Electrician', '@id': company.domain + '/#firma',
   name: company.name, url: company.domain + '/', telephone: company.phone, email: company.email,
-  image: company.domain + '/assets/img/hero-a-2000.webp', logo: company.domain + '/assets/brand/logo.svg',
+  image: company.domain + '/assets/img/r-elektromerovy-rozvadec-2000.webp', logo: company.domain + '/assets/brand/logo.svg',
   founder: { '@type': 'Person', name: company.person }, taxID: company.ico,
   address: { '@type': 'PostalAddress', streetAddress: company.street, addressLocality: company.city, postalCode: company.zip, addressCountry: 'CZ' },
   geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },

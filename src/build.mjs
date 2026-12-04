@@ -57,8 +57,8 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
     </ul>
   </div>
   <figure class="hero__media">
-    ${pic(c, 'hero-a', 'Zapojování jističů v novém domovním rozvaděči', { eager: true, sizes: '(min-width: 900px) 58vw, 100vw' })}
-    <figcaption class="hero__cap mono"><span>Obr. 01</span><span>Domovní rozvaděč / zapojení obvodů</span></figcaption>
+    ${pic(c, 'r-elektromerovy-rozvadec', 'Nový elektroměrový rozvaděč s hlavním jističem a vypínačem instalace', { eager: true, sizes: '(min-width: 900px) 58vw, 100vw' })}
+    <figcaption class="hero__cap mono"><span>Obr. 01</span><span>Elektroměrový rozvaděč / realizace Málek Elektro</span></figcaption>
   </figure>
   <svg class="hero__trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="flow flow--auto" d="M0 20H300l40 40H1000"/></svg>
 </section>
