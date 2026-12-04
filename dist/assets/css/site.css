@@ -185,6 +185,10 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .statement__text { grid-column: 3 / 13; margin: 0; font: 600 clamp(1.4rem, 2.3vw, 2.5rem)/1.15 var(--f-display); font-stretch: 104%; letter-spacing: -.03em; text-wrap: balance; }
 .statement__text--sm { font-size: clamp(1.3rem, 2vw, 2.1rem); }
 .statement__aside { grid-column: 8 / 12; margin-top: 2.2rem; color: var(--text-2); }
+.statement__img { grid-column: 3 / 7; grid-row: 3; margin: 2.2rem 0 0; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); position: relative; }
+.statement__img img { width: 100%; height: 115%; object-fit: cover; object-position: 50% 20%; }
+.statement__img::before { content: ""; position: absolute; left: 0; top: 0; width: 6px; height: 34%; background: var(--volt); z-index: 1; }
+.statement__aside { grid-row: 3; align-self: center; }
 .statement__aside p { margin: 0 0 1.6rem; }
 
 /* sekční hlavičky */
@@ -586,7 +590,8 @@ body.menu-open .hdr__logo { color: var(--paper); }
   .hero__trace { display: none; }
   .statement, .faq-teaser, .area, .incl, .pd, .facts, .faq-page, .contact, .principles__grid, .refs__grid, .gallery, .about-hero, .article__body { grid-template-columns: 1fr; }
   .statement > *, .faq-teaser > *, .area > *, .incl > *, .pd > *, .facts > *, .faq-page > *, .contact > *, .principles__grid > *, .refs__grid > *, .gallery > *, .about-hero > *, .article__body > * { grid-column: 1 / -1 !important; }
-  .statement__aside { margin-top: 2.4rem; }
+  .statement__aside { margin-top: 2.4rem; grid-row: auto; }
+  .statement__img { grid-row: auto; aspect-ratio: 4 / 3; }
   .pcard, .pcard:nth-child(2) { margin-top: 0; }
   .principles__img, .pd__spec, .faq-page__nav, .article__aside { position: static; }
   .principles__img { aspect-ratio: 4/3; }

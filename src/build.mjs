@@ -67,6 +67,7 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
 <section class="statement wrap">
   <p class="label" data-reveal>Přístup</p>
   <p class="statement__text" data-split>Jeden člověk odpovídá za celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
+  <figure class="statement__img" data-reveal data-parallax>${pic(c, 'elektrikar', 'Elektrikář na žebříku při montáži elektroinstalace v novém domě', { sizes: '(min-width: 960px) 34vw, 100vw' })}</figure>
   <div class="statement__aside" data-reveal>
     <p>Málek Elektro je elektroinstalační firma <strong>${company.person}a</strong> z Břeclavi. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
     <a class="link" href="${c.u('o-nas/')}">Více o nás ${arrow()}</a>
