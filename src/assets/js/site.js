@@ -107,3 +107,30 @@ document.querySelectorAll('[data-drag]').forEach(t => {
   addEventListener('pointerup', () => { down = false; t.classList.remove('is-drag'); });
   t.addEventListener('pointermove', e => { if (down) t.scrollLeft = sl - (e.clientX - sx); });
 });
+
+// Mapa působnosti: Leaflet z cdnjs + dlaždice OpenStreetMap, načte se až při přiblížení k sekci
+document.querySelectorAll('[data-map]').forEach(el => {
+  const load = () => new Promise((res, rej) => {
+    if (window.L) return res();
+    const css = document.createElement('link'); css.rel = 'stylesheet';
+    css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(css);
+    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+    s.onload = res; s.onerror = rej; document.head.append(s);
+  });
+  const init = async () => {
+    await load();
+    const L = window.L, pts = JSON.parse(el.dataset.points), [clat, clng, r] = el.dataset.circle.split(',').map(Number);
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([clat, clng], 10);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    L.circle([clat, clng], { radius: r, color: '#111820', weight: 7, opacity: .9, fill: false, interactive: false }).addTo(map);
+    const ring = L.circle([clat, clng], { radius: r, color: '#C5FA35', weight: 4, fillColor: '#C5FA35', fillOpacity: .16, interactive: false }).addTo(map);
+    pts.forEach(([n, lat, lng, main]) => {
+      L.circleMarker([lat, lng], main ? { radius: 10, color: '#111820', weight: 3, fillColor: '#C5FA35', fillOpacity: 1 } : { radius: 5, color: '#111820', weight: 2, fillColor: '#F4F5F0', fillOpacity: 1 })
+        .addTo(map).bindTooltip(n, { permanent: true, direction: 'right', offset: [main ? 8 : 4, 0], className: 'map-lbl' + (main ? ' map-lbl--main' : '') });
+    });
+    map.fitBounds(ring.getBounds(), { padding: [12, 12] });
+    addEventListener('resize', () => map.fitBounds(ring.getBounds(), { padding: [12, 12] }));
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init().catch(() => {}); } }, { rootMargin: '400px' }).observe(el);
+});

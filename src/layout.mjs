@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { company, services, nav } from './data.mjs';
 
 const logo = JSON.parse(readFileSync(new URL('./logo-inline.json', import.meta.url), 'utf8'));
-export const VERSION = '1';
+export const VERSION = '2';
 
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -17,7 +17,7 @@ export function ctx(path) {
 export function logoSvg(cls = 'logo') {
   return `<svg class="${cls}" viewBox="0 0 ${logo.w} 64" aria-hidden="true">${logo.body}</svg>`;
 }
-export const symbolSvg = (cls = 'sym') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46V14l22 22 22-22v32" fill="none" stroke="currentColor" stroke-width="6" stroke-miterlimit="10"/><circle cx="10" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="54" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 36v8" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="50" r="5" fill="var(--copper)"/></svg>`;
+export const symbolSvg = (cls = 'sym') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46V14l22 22 22-22v32" fill="none" stroke="currentColor" stroke-width="6" stroke-miterlimit="10"/><circle cx="10" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="54" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 36v8" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="50" r="5.5" fill="var(--volt)" stroke="currentColor" stroke-width="2.5"/></svg>`;
 
 export function pic(c, name, alt, { cls = '', sizes = '100vw', eager = false } = {}) {
   const b = c.u(`assets/img/${name}`);
@@ -57,7 +57,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${company.domain}/assets/img/${ogImg}-2000.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0E1013">
+<meta name="theme-color" content="#111820">
 <link rel="icon" href="${c.u('assets/brand/favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${c.u('assets/brand/apple-touch-icon.png')}">
 <link rel="manifest" href="${c.u('site.webmanifest')}">
@@ -90,7 +90,7 @@ export function header(c, active = '') {
     <nav class="hdr__nav" aria-label="Hlavní navigace"><ul>${links}</ul></nav>
     <div class="hdr__cta">
       <a class="hdr__tel mono" href="${company.phoneHref}">${company.phone}</a>
-      <a class="btn btn--copper btn--sm" href="${c.u('kontakt/')}#poptavka">Poptávka</a>
+      <a class="btn btn--volt btn--sm" href="${c.u('kontakt/')}#poptavka">Poptávka</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" data-burger><span></span><span></span><span class="sr">Menu</span></button>
     </div>
   </div>
@@ -99,7 +99,7 @@ export function header(c, active = '') {
   <nav aria-label="Mobilní navigace"><ol>
     ${nav.map((n, i) => `<li><a href="${c.u(n.href)}"><span class="mono">0${i + 1}</span>${n.label}</a></li>`).join('')}
   </ol></nav>
-  <div class="mnav__foot"><a class="mono" href="${company.phoneHref}">${company.phone}</a><a class="mono" href="mailto:${company.email}">${company.email}</a><a class="btn btn--copper" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a></div>
+  <div class="mnav__foot"><a class="mono" href="${company.phoneHref}">${company.phone}</a><a class="mono" href="mailto:${company.email}">${company.email}</a><a class="btn btn--volt" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a></div>
 </div>`;
 }
 
@@ -111,7 +111,7 @@ export function cta(c, { title = 'Máte projekt nebo závadu? Pošlete poptávku
     <p class="label">Nezávazná poptávka</p>
     <h2 class="cta__title">${title}</h2>
     <div class="cta__actions">
-      <a class="btn btn--copper btn--lg" href="${c.u('kontakt/')}${q}#poptavka">Vyplnit poptávku ${arrow()}</a>
+      <a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}${q}#poptavka">Vyplnit poptávku ${arrow()}</a>
       <a class="cta__tel" href="${company.phoneHref}"><span class="label">nebo volejte</span><span class="cta__num">${company.phone}</span></a>
     </div>
     <p class="cta__note mono">Odpověď obvykle do 1 pracovního dne / prohlídka a nabídka zdarma</p>

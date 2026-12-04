@@ -49,7 +49,7 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   <div class="hero__side">
     <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od jednoho elektrikáře. Pro rodinné domy, byty a rekonstrukce na Břeclavsku.</p>
     <div class="hero__actions" data-reveal>
-      <a class="btn btn--copper btn--lg" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a>
+      <a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a>
       <a class="btn btn--ghost btn--lg" href="${c.u('sluzby/')}">Co děláme</a>
     </div>
     <ul class="hero__spec mono" data-reveal>
@@ -142,13 +142,11 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
     <p class="area__lead">Sídlíme v Břeclavi a pracujeme především na Břeclavsku, Mikulovsku a Hodonínsku. Jsme blízko, takže na prohlídku i opravu přijedeme rychle.</p>
     <ul class="area__list mono">${company.area.map(a => `<li>${a}</li>`).join('')}</ul>
   </div>
-  <figure class="area__map" data-reveal aria-label="Schematická mapa působnosti">
-    <svg viewBox="0 0 600 520" role="img" aria-labelledby="mapt"><title id="mapt">Mapa působnosti Málek Elektro kolem Břeclavi</title>
-      <g class="map__grid">${Array.from({ length: 13 }, (_, i) => `<path d="M${i * 50} 0V520"/>`).join('')}${Array.from({ length: 11 }, (_, i) => `<path d="M0 ${i * 50}H600"/>`).join('')}</g>
-      <circle class="map__ring" cx="330" cy="330" r="110"/><circle class="map__ring" cx="330" cy="330" r="220"/>
-      ${[['Břeclav', 330, 330, 1], ['Poštorná', 300, 362], ['Lednice', 250, 316], ['Valtice', 220, 370], ['Mikulov', 120, 318], ['Podivín', 352, 250], ['Velké Bílovice', 268, 200], ['Hustopeče', 175, 110], ['Rakvice', 248, 252], ['Lanžhot', 420, 398], ['Hodonín', 520, 205], ['Charvátská N. Ves', 376, 300]].map(([n, x, y, main]) => `<g class="map__pt${main ? ' map__pt--main' : ''}"><path d="M330 330L${x} ${y}" class="map__wire"/><circle cx="${x}" cy="${y}" r="${main ? 9 : 4.5}"/><text x="${x + (main ? 16 : 10)}" y="${y + 4}">${n}</text></g>`).join('')}
-    </svg>
-    <figcaption class="mono">Schéma / vzdálenosti orientační</figcaption>
+  <figure class="area__map" data-reveal>
+    <div class="area__leaflet" data-map role="img" aria-label="Mapa oblasti působnosti Málek Elektro kolem Břeclavi"
+      data-points='${JSON.stringify([['Břeclav', 48.7590, 16.8820, 1], ['Poštorná', 48.7392, 16.8597], ['Charvátská N. Ves', 48.7735, 16.8610], ['Lednice', 48.7999, 16.8035], ['Valtice', 48.7406, 16.7550], ['Mikulov', 48.8056, 16.6378], ['Podivín', 48.8250, 16.8484], ['Rakvice', 48.8580, 16.8130], ['Velké Bílovice', 48.8491, 16.8925], ['Hustopeče', 48.9408, 16.7376], ['Lanžhot', 48.7244, 16.9670], ['Hodonín', 48.8489, 17.1324]])}'
+      data-circle="48.832,16.885,23500"></div>
+    <figcaption class="mono">Okruh působnosti / cca 25 km kolem Břeclavi</figcaption>
   </figure>
 </section>
 
@@ -203,7 +201,7 @@ services.forEach((s, idx) => {
     <p class="label shero__num">${s.num} / 07 ${icon(s.slug)}</p>
     <h1 class="shero__title" data-split>${s.name}</h1>
     <p class="shero__lead" data-reveal>${s.lead}</p>
-    <div class="hero__actions" data-reveal><a class="btn btn--copper btn--lg" href="${c.u('kontakt/')}?sluzba=${s.slug}#poptavka">Poptat tuto službu ${arrow()}</a><a class="btn btn--ghost btn--lg" href="${company.phoneHref}">${company.phone}</a></div>
+    <div class="hero__actions" data-reveal><a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}?sluzba=${s.slug}#poptavka">Poptat tuto službu ${arrow()}</a><a class="btn btn--ghost btn--lg" href="${company.phoneHref}">${company.phone}</a></div>
   </div>
   <figure class="shero__media" data-parallax>${pic(c, s.img, s.name, { eager: true })}</figure>
 </section>
@@ -378,7 +376,7 @@ ${cta(c)}`;
   </header>
   <figure class="article__img" data-parallax>${pic(c, p.img, p.title, { eager: true })}</figure>
   <div class="article__body wrap">
-    <aside class="article__aside mono"><p class="label">Potřebujete pomoct?</p><p>Prohlídku a nabídku máte zdarma.</p><a class="btn btn--copper" href="${c.u('kontakt/')}#poptavka">Poptávka ${arrow()}</a></aside>
+    <aside class="article__aside mono"><p class="label">Potřebujete pomoct?</p><p>Prohlídku a nabídku máte zdarma.</p><a class="btn btn--volt" href="${c.u('kontakt/')}#poptavka">Poptávka ${arrow()}</a></aside>
     <div class="prose">${p.body.map(([t, x]) => `<${t}>${x}</${t}>`).join('')}</div>
   </div>
 </article>
@@ -463,8 +461,8 @@ ${cta(c)}`;
 
     <div class="qf__nav">
       <button type="button" class="btn btn--ghost" data-prev hidden>Zpět</button>
-      <button type="button" class="btn btn--copper btn--lg" data-next>Pokračovat ${arrow()}</button>
-      <button type="submit" class="btn btn--copper btn--lg" data-submit hidden>Odeslat poptávku ${arrow()}</button>
+      <button type="button" class="btn btn--volt btn--lg" data-next>Pokračovat ${arrow()}</button>
+      <button type="submit" class="btn btn--volt btn--lg" data-submit hidden>Odeslat poptávku ${arrow()}</button>
     </div>
   </form>
 </section>
@@ -494,7 +492,7 @@ ${cta(c)}`;
   // 404 se servíruje z libovolné hloubky → absolutní cesty; BASE=/malek-elektro/ pro GitHub Pages
   const BASE = process.env.BASE || '/';
   const c4 = { path: '', u: p => BASE + p };
-  const b4 = `<section class="e404 wrap"><p class="label">Chyba 404 / Obvod přerušen</p><h1 class="phero__title">Tady proud<br>neteče.</h1><p class="phero__lead">Stránka, kterou hledáte, neexistuje nebo byla přesunuta.</p><a class="btn btn--copper btn--lg" href="${BASE}">Zpět na úvod ${arrow()}</a>
+  const b4 = `<section class="e404 wrap"><p class="label">Chyba 404 / Obvod přerušen</p><h1 class="phero__title">Tady proud<br>neteče.</h1><p class="phero__lead">Stránka, kterou hledáte, neexistuje nebo byla přesunuta.</p><a class="btn btn--volt btn--lg" href="${BASE}">Zpět na úvod ${arrow()}</a>
   <svg class="e404__svg" viewBox="0 0 600 120" aria-hidden="true"><path d="M0 60h250M350 60h250"/><circle cx="250" cy="60" r="6"/><circle cx="350" cy="60" r="6"/><path d="M256 58 340 26" class="e404__sw"/></svg></section>`;
   writeFileSync(join(dist, '404.html'), finish(page(c4, { title: 'Stránka nenalezena', desc: 'Stránka nenalezena.', noindex: true }, '', b4)));
 }
@@ -502,7 +500,7 @@ ${cta(c)}`;
 // ───────────────────────── SEO soubory, manifest
 writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.map(p => `  <url><loc>${company.domain}/${p.path}</loc><lastmod>2026-12-04</lastmod><priority>${p.priority}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: ${company.domain}/sitemap.xml\n`);
-writeFileSync(join(dist, 'site.webmanifest'), JSON.stringify({ name: 'Málek Elektro', short_name: 'Málek Elektro', icons: [{ src: 'assets/brand/favicon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'assets/brand/icon-512.png', sizes: '512x512', type: 'image/png' }], theme_color: '#0E1013', background_color: '#F4F2ED', display: 'standalone' }));
+writeFileSync(join(dist, 'site.webmanifest'), JSON.stringify({ name: 'Málek Elektro', short_name: 'Málek Elektro', icons: [{ src: 'assets/brand/favicon.svg', sizes: 'any', type: 'image/svg+xml' }, { src: 'assets/brand/icon-512.png', sizes: '512x512', type: 'image/png' }], theme_color: '#111820', background_color: '#F4F5F0', display: 'standalone' }));
 writeFileSync(join(dist, '.nojekyll'), '');
 
 // statické zdroje src/assets → dist/assets
