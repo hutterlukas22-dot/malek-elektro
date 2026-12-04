@@ -491,8 +491,10 @@ ${cta(c)}`;
 </div></section>`;
   write('ochrana-osobnich-udaju/', page(c, { title: 'Ochrana osobních údajů', desc: 'Informace o zpracování osobních údajů na webu Málek Elektro.' }, '', body), { priority: '0.2' });
 
-  const c4 = ctx('');
-  const b4 = `<section class="e404 wrap"><p class="label">Chyba 404 / Obvod přerušen</p><h1 class="phero__title">Tady proud<br>neteče.</h1><p class="phero__lead">Stránka, kterou hledáte, neexistuje nebo byla přesunuta.</p><a class="btn btn--copper btn--lg" href="/">Zpět na úvod ${arrow()}</a>
+  // 404 se servíruje z libovolné hloubky → absolutní cesty; BASE=/malek-elektro/ pro GitHub Pages
+  const BASE = process.env.BASE || '/';
+  const c4 = { path: '', u: p => BASE + p };
+  const b4 = `<section class="e404 wrap"><p class="label">Chyba 404 / Obvod přerušen</p><h1 class="phero__title">Tady proud<br>neteče.</h1><p class="phero__lead">Stránka, kterou hledáte, neexistuje nebo byla přesunuta.</p><a class="btn btn--copper btn--lg" href="${BASE}">Zpět na úvod ${arrow()}</a>
   <svg class="e404__svg" viewBox="0 0 600 120" aria-hidden="true"><path d="M0 60h250M350 60h250"/><circle cx="250" cy="60" r="6"/><circle cx="350" cy="60" r="6"/><path d="M256 58 340 26" class="e404__sw"/></svg></section>`;
   writeFileSync(join(dist, '404.html'), finish(page(c4, { title: 'Stránka nenalezena', desc: 'Stránka nenalezena.', noindex: true }, '', b4)));
 }
