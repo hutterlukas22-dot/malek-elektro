@@ -1,0 +1,6 @@
+node_modules/
+raw/
+raw-real/
+raw-up/
+tools/fetch-*.sh
+tools/poptavky.jsonl

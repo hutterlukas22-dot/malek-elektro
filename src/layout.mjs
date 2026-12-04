@@ -1,0 +1,164 @@
+// Sdílené části stránek: hlavička, patička, SEO hlava, obrázky, ikony
+import { readFileSync } from 'node:fs';
+import { company, services, nav } from './data.mjs';
+
+const logo = JSON.parse(readFileSync(new URL('./logo-inline.json', import.meta.url), 'utf8'));
+export const VERSION = '1';
+
+export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+// Relativní odkazy → web funguje v kořeni domény i v podsložce (GitHub Pages)
+export function ctx(path) {
+  const depth = path.split('/').filter(Boolean).length;
+  const pre = depth ? '../'.repeat(depth) : '';
+  return { path, u: p => pre + p };
+}
+
+export function logoSvg(cls = 'logo') {
+  return `<svg class="${cls}" viewBox="0 0 ${logo.w} 64" aria-hidden="true">${logo.body}</svg>`;
+}
+export const symbolSvg = (cls = 'sym') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46V14l22 22 22-22v32" fill="none" stroke="currentColor" stroke-width="6" stroke-miterlimit="10"/><circle cx="10" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="54" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 36v8" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="50" r="5" fill="var(--copper)"/></svg>`;
+
+export function pic(c, name, alt, { cls = '', sizes = '100vw', eager = false } = {}) {
+  const b = c.u(`assets/img/${name}`);
+  return `<img class="${cls}" src="${b}-2000.webp" srcset="${b}-900.webp 900w, ${b}-2000.webp 2000w" sizes="${sizes}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+}
+
+// Ikony = značky z elektrotechnických schémat, kresleno na mřížce 32 px
+const I = {
+  'elektroinstalace-rodinne-domy-byty': '<path d="M4 15 16 5l12 10M7 13v14h18V13"/><path d="M12 27v-7h8v7"/><circle cx="16" cy="15" r="1.6" fill="currentColor" stroke="none"/>',
+  'rekonstrukce-elektroinstalace': '<path d="M3 11h10l4-5M17 6h12M3 21h12M19 21h10"/><path d="m15 18 6 6M21 18l-6 6"/><circle cx="3" cy="11" r="1.6"/><circle cx="29" cy="21" r="1.6"/>',
+  rozvadece: '<rect x="5" y="4" width="22" height="24"/><path d="M5 12h22M5 20h22M10 7v3M14 7v3M18 7v3M10 15v3M14 15v3M22 15v3M10 23v3"/>',
+  'opravy-elektroinstalace': '<path d="M2 16h6l3-8 5 16 4-12 2 4h8"/><circle cx="30" cy="16" r="1.6"/>',
+  'zasuvky-vypinace-osvetleni': '<circle cx="16" cy="14" r="8"/><path d="m10.3 8.3 11.4 11.4M21.7 8.3 10.3 19.7M16 22v7M12 29h8"/>',
+  'projektova-dokumentace-dsps': '<path d="M7 3h13l6 6v20H7z"/><path d="M20 3v6h6M11 15h11M11 19h11M11 23h7"/>',
+  'revize-elektroinstalace': '<circle cx="16" cy="16" r="12"/><path d="m10 16.5 4 4 8-9"/>',
+};
+export const icon = slug => `<svg class="ico" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true">${I[slug] || ''}</svg>`;
+export const arrow = (cls = 'arr') => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>`;
+
+export function head(c, { title, desc, ogImg = 'hero-a', type = 'website', schema = [], noindex = false }) {
+  const canonical = company.domain + '/' + c.path;
+  const full = title.includes('Málek') ? title : `${title} | Málek Elektro`;
+  return `<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(full)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${canonical}">
+${noindex ? '<meta name="robots" content="noindex">' : ''}
+<meta property="og:type" content="${type}">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:site_name" content="Málek Elektro">
+<meta property="og:title" content="${esc(full)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${canonical}">
+<meta property="og:image" content="${company.domain}/assets/img/${ogImg}-2000.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E1013">
+<link rel="icon" href="${c.u('assets/brand/favicon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${c.u('assets/brand/apple-touch-icon.png')}">
+<link rel="manifest" href="${c.u('site.webmanifest')}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="${c.u('assets/css/site.css')}?v=${VERSION}">
+${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('\n')}
+</head>`;
+}
+
+export function header(c, active = '') {
+  const megaItems = services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}" data-preview="${c.u(`assets/img/${s.img}-900.webp`)}"><span class="mono">${s.num}</span><span>${s.name}</span>${arrow()}</a></li>`).join('');
+  const links = nav.map(n => {
+    const cur = active && n.href.startsWith(active) ? ' aria-current="page"' : '';
+    if (!n.mega) return `<li><a href="${c.u(n.href)}"${cur}>${n.label}</a></li>`;
+    return `<li class="has-mega"><a href="${c.u(n.href)}"${cur} aria-haspopup="true">${n.label}<svg viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></a>
+      <div class="mega" role="region" aria-label="Služby">
+        <div class="mega__inner">
+          <div class="mega__intro"><p class="label">Služby / 07</p><p class="mega__claim">Celý obvod pod jednou střechou. Od projektu přes montáž po revizní zprávu.</p><a class="link" href="${c.u('sluzby/')}">Přehled služeb ${arrow()}</a></div>
+          <ul class="mega__list">${megaItems}</ul>
+          <figure class="mega__preview"><img src="${c.u(`assets/img/${services[0].img}-900.webp`)}" alt="" loading="lazy"></figure>
+        </div>
+      </div></li>`;
+  }).join('');
+  return `<a class="skip" href="#obsah">Přeskočit na obsah</a>
+<header class="hdr" data-hdr>
+  <div class="hdr__bar">
+    <a class="hdr__logo" href="${c.u('')}" aria-label="Málek Elektro — úvod">${logoSvg()}</a>
+    <nav class="hdr__nav" aria-label="Hlavní navigace"><ul>${links}</ul></nav>
+    <div class="hdr__cta">
+      <a class="hdr__tel mono" href="${company.phoneHref}">${company.phone}</a>
+      <a class="btn btn--copper btn--sm" href="${c.u('kontakt/')}#poptavka">Poptávka</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="mnav" data-burger><span></span><span></span><span class="sr">Menu</span></button>
+    </div>
+  </div>
+</header>
+<div class="mnav" id="mnav" hidden data-mnav>
+  <nav aria-label="Mobilní navigace"><ol>
+    ${nav.map((n, i) => `<li><a href="${c.u(n.href)}"><span class="mono">0${i + 1}</span>${n.label}</a></li>`).join('')}
+  </ol></nav>
+  <div class="mnav__foot"><a class="mono" href="${company.phoneHref}">${company.phone}</a><a class="mono" href="mailto:${company.email}">${company.email}</a><a class="btn btn--copper" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a></div>
+</div>`;
+}
+
+export function cta(c, { title = 'Máte projekt nebo závadu? Pošlete poptávku.', service = '' } = {}) {
+  const q = service ? `?sluzba=${service}` : '';
+  return `<section class="cta" data-reveal>
+  <div class="cta__trace" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="flow" d="M0 60H520l40-40h300l40 40H1600"/></svg></div>
+  <div class="wrap cta__grid">
+    <p class="label">Nezávazná poptávka</p>
+    <h2 class="cta__title">${title}</h2>
+    <div class="cta__actions">
+      <a class="btn btn--copper btn--lg" href="${c.u('kontakt/')}${q}#poptavka">Vyplnit poptávku ${arrow()}</a>
+      <a class="cta__tel" href="${company.phoneHref}"><span class="label">nebo volejte</span><span class="cta__num">${company.phone}</span></a>
+    </div>
+    <p class="cta__note mono">Odpověď obvykle do 1 pracovního dne / prohlídka a nabídka zdarma</p>
+  </div>
+</section>`;
+}
+
+export function footer(c) {
+  return `<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <a class="ftr__logo" href="${c.u('')}" aria-label="Málek Elektro">${logoSvg()}</a>
+      <p class="ftr__claim">Elektroinstalace, rozvaděče, projekce DSPS a revize. Břeclav a jižní Morava.</p>
+    </div>
+    <div class="ftr__grid">
+      <div><p class="label">Kontakt</p><ul class="ftr__list">
+        <li><a href="${company.phoneHref}">${company.phone}</a></li>
+        <li><a href="mailto:${company.email}">${company.email}</a></li>
+        <li>${company.street}<br>${company.zip} ${company.city}</li></ul></div>
+      <div><p class="label">Služby</p><ul class="ftr__list">${services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}">${s.name}</a></li>`).join('')}</ul></div>
+      <div><p class="label">Web</p><ul class="ftr__list">${nav.filter(n => !n.mega).map(n => `<li><a href="${c.u(n.href)}">${n.label}</a></li>`).join('')}<li><a href="${c.u('ochrana-osobnich-udaju/')}">Ochrana osobních údajů</a></li></ul></div>
+      <div><p class="label">Firma</p><ul class="ftr__list"><li>${company.person}</li><li>IČ: ${company.ico}</li><li>Působnost: Břeclavsko, Mikulovsko, Hodonínsko</li></ul></div>
+    </div>
+    <div class="ftr__bottom mono"><span>© ${new Date().getFullYear()} Málek Elektro</span><span class="ftr__coords">48.7590° N / 16.8820° E</span><a href="#obsah" data-top>Nahoru ↑</a></div>
+  </div>
+  <div class="ftr__mark" aria-hidden="true">${symbolSvg('ftr__sym')}</div>
+</footer>
+<script src="${c.u('assets/js/site.js')}?v=${VERSION}" defer></script>
+</body>
+</html>`;
+}
+
+export function crumbs(c, items) {
+  const list = [{ name: 'Úvod', href: '' }, ...items];
+  return {
+    html: `<nav class="crumbs mono" aria-label="Drobečková navigace"><ol>${list.map((it, i) => i < list.length - 1 ? `<li><a href="${c.u(it.href)}">${it.name}</a></li>` : `<li aria-current="page">${it.name}</li>`).join('')}</ol></nav>`,
+    schema: { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: list.map((it, i) => ({ '@type': 'ListItem', position: i + 1, name: it.name, item: `${company.domain}/${it.href}` })) },
+  };
+}
+
+export const business = {
+  '@context': 'https://schema.org', '@type': 'Electrician', '@id': company.domain + '/#firma',
+  name: company.name, url: company.domain + '/', telephone: company.phone, email: company.email,
+  image: company.domain + '/assets/img/hero-a-2000.webp', logo: company.domain + '/assets/brand/logo.svg',
+  founder: { '@type': 'Person', name: company.person }, taxID: company.ico,
+  address: { '@type': 'PostalAddress', streetAddress: company.street, addressLocality: company.city, postalCode: company.zip, addressCountry: 'CZ' },
+  geo: { '@type': 'GeoCoordinates', latitude: company.geo.lat, longitude: company.geo.lng },
+  areaServed: company.area.map(a => ({ '@type': 'City', name: a })),
+  hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Elektroinstalační služby', itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${company.domain}/sluzby/${s.slug}/` } })) },
+};
