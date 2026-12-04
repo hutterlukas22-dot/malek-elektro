@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { company, services, faq, projects, posts } from './data.mjs';
-import { ctx, head, header, footer, cta, pic, icon, arrow, esc, crumbs, business, symbolSvg } from './layout.mjs';
+import { ctx, head, header, footer, cta, pic, icon, arrow, esc, crumbs, business, symbolSvg, stepIcon } from './layout.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -58,7 +58,6 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   </div>
   <figure class="hero__media">
     ${pic(c, 'r-elektromerovy-rozvadec', 'Nový elektroměrový rozvaděč s hlavním jističem a vypínačem instalace', { eager: true, sizes: '(min-width: 900px) 58vw, 100vw' })}
-    <figcaption class="hero__cap mono"><span>Obr. 01</span><span>Elektroměrový rozvaděč / realizace Málek Elektro</span></figcaption>
   </figure>
   <svg class="hero__trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="flow flow--auto" d="M0 20H300l40 40H1000"/></svg>
 </section>
@@ -99,7 +98,7 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
     <div class="circuit__diagram" data-circuit>
       <svg class="circuit__line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H1200"/><path class="flow" d="M0 20H1200"/></svg>
       <ol class="circuit__steps">
-        ${[['Prohlídka', 'Přijedeme, projdeme objekt a vaše představy. Prohlídka a nabídka jsou zdarma.'], ['Návrh a nabídka', 'Rozkreslíme obvody a připravíme položkovou cenovou nabídku bez skrytých položek.'], ['Montáž', 'Rozvody, rozvaděč a kompletace. Čistě, s fotodokumentací tras a dle domluveného harmonogramu.'], ['Revize a DSPS', 'Předáme revizní zprávu a dokumentaci skutečného provedení. Hotovo pro kolaudaci.']].map(([t, d], i) => `<li data-reveal style="--d:${i}"><span class="circuit__node"></span><span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
+        ${[['Prohlídka', 'Přijedeme, projdeme objekt a vaše představy. Prohlídka a nabídka jsou zdarma.'], ['Návrh a nabídka', 'Rozkreslíme obvody a připravíme položkovou cenovou nabídku bez skrytých položek.'], ['Montáž', 'Rozvody, rozvaděč a kompletace. Čistě, s fotodokumentací tras a dle domluveného harmonogramu.'], ['Revize a DSPS', 'Předáme revizní zprávu a dokumentaci skutečného provedení. Hotovo pro kolaudaci.']].map(([t, d], i) => `<li data-reveal style="--d:${i}">${stepIcon(t, i)}<span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
       </ol>
     </div>
   </div>
@@ -215,7 +214,7 @@ services.forEach((s, idx) => {
     <header class="sec-head sec-head--inv"><p class="label">Postup</p><h2 class="sec-title">Jak to<br>probíhá</h2></header>
     <div class="circuit__diagram" data-circuit>
       <svg class="circuit__line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H1200"/><path class="flow" d="M0 20H1200"/></svg>
-      <ol class="circuit__steps">${s.steps.map(([t, d], i) => `<li data-reveal style="--d:${i}"><span class="circuit__node"></span><span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
+      <ol class="circuit__steps">${s.steps.map(([t, d], i) => `<li data-reveal style="--d:${i}">${stepIcon(t, i)}<span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>
     </div>
   </div>
 </section>

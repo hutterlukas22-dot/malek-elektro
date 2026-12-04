@@ -162,3 +162,20 @@ export const business = {
   areaServed: company.area.map(a => ({ '@type': 'City', name: a })),
   hasOfferCatalog: { '@type': 'OfferCatalog', name: 'Elektroinstalační služby', itemListElement: services.map(s => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: `${company.domain}/sluzby/${s.slug}/` } })) },
 };
+
+// Ikony kroků postupu (obvod) — vybírají se podle názvu kroku
+const STEP_I = {
+  look: '<circle cx="14" cy="14" r="8"/><path d="m20 20 7 7"/><path d="M14 10v8M10 14h8" stroke-width="1.4"/>',
+  plan: '<path d="M5 6h22v20H5z"/><path d="M5 12h6v8h8v6M19 6v6h8" stroke-width="1.4"/><circle cx="19" cy="20" r="1.6" fill="currentColor" stroke="none"/>',
+  tool: '<path d="m17 15 8.5-8.5 2 2L19 17z" fill="currentColor" stroke-width="1"/><path d="M17 15 6 26"/><path d="m15 13 4 4"/><path d="M4 28l2-2" stroke-width="2.6"/>',
+  measure: '<path d="M7 4h18v24H7z"/><path d="M11 8h10v7H11z"/><path d="m13 13 2-3 2 2 2-3" stroke-width="1.3"/><circle cx="16" cy="22" r="3"/>',
+  check: '<path d="M8 4h12l5 5v19H8z"/><path d="M20 4v5h5"/><path d="m12 18 3 3 6-7"/>',
+  talk: '<path d="M4 6h24v15H14l-6 5v-5H4z"/><path d="M9 12h14M9 16h9" stroke-width="1.4"/>',
+  set: '<path d="M6 9h20M6 16h20M6 23h20"/><path d="M11 6v6M20 13v6M14 20v6" stroke-width="2.4"/>',
+  docs: '<path d="M4 9h9l2 3h13v15H4z"/><path d="M4 9V5h9l2 3" stroke-width="1.4"/>',
+};
+const STEP_RULES = [[/revi|předá|zpráv/i, 'check'], [/měř|diagnost/i, 'measure'], [/prohlíd|kontrol|zaměř/i, 'look'], [/návrh|plán|výběr/i, 'plan'], [/montáž|výměn|oprav|zpracov|příprav/i, 'tool'], [/objedn|popis probl|doporuč/i, 'talk'], [/nastav/i, 'set'], [/podklad/i, 'docs']];
+export const stepIcon = (title, i = 0) => {
+  const k = (STEP_RULES.find(([re]) => re.test(title)) || [, ['look', 'plan', 'tool', 'check'][i % 4]])[1];
+  return `<span class="circuit__node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true">${STEP_I[k]}</svg></span>`;
+};
