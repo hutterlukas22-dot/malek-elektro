@@ -70,7 +70,7 @@ ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</scri
 }
 
 export function header(c, active = '') {
-  const megaItems = services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}" data-preview="${c.u(`assets/img/${s.img}-900.webp`)}"><span class="mono">${s.num}</span><span>${s.name}</span>${arrow()}</a></li>`).join('');
+  const megaItems = services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}" data-preview="${c.u(`assets/img/${s.img}-900.webp`)}"><span class="mono">${s.num}</span>${icon(s.slug)}<span>${s.name}</span>${arrow()}</a></li>`).join('');
   const links = nav.map(n => {
     const cur = active && n.href.startsWith(active) ? ' aria-current="page"' : '';
     if (!n.mega) return `<li><a href="${c.u(n.href)}"${cur}>${n.label}</a></li>`;
