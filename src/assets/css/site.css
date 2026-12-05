@@ -117,7 +117,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; }
 .mega .label { color: rgba(244, 245, 240, .5); }
 .mega__claim { font: 600 1.35rem/1.2 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; margin: 0 0 2rem; max-width: 18ch; }
 .mega__list { list-style: none; margin: 0; padding: 0; columns: 1; }
-.mega__list a { display: grid; grid-template-columns: 2.6rem 2.6rem 1fr auto; gap: .2rem; align-items: center; padding: .85rem 0 !important; border-bottom: 1px solid var(--line-inv); font-size: 1.1rem !important; transition: color .3s, padding .4s var(--ease); }
+.mega__list a { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: .2rem; align-items: center; padding: .85rem 0 !important; border-bottom: 1px solid var(--line-inv); font-size: 1.1rem !important; transition: color .3s, padding .4s var(--ease); }
 .mega__list a .mono { color: rgba(244, 245, 240, .45); }
 .mega__list a .ico { width: 1.6rem; height: 1.6rem; color: var(--volt); }
 .mega__list a .arr { opacity: 0; transform: translateX(-8px); transition: all .4s var(--ease); }
