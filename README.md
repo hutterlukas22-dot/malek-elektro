@@ -26,18 +26,17 @@ na web jdou jako `dist/assets/img/r-*.webp`.
 | `src/assets/js/site.js` | odhalování, megamenu, plovoucí náhled služeb, paralaxa, filtry |
 | `src/assets/js/form.js` | 4krokový poptávkový formulář, přílohy, záloha e-mailem |
 | `src/api/poptavka.php` | příjem poptávky na hostingu (mail + přílohy + potvrzení zákazníkovi) |
-| `tools/logo.mjs` | generátor loga (písmo převedené do křivek) |
+| `tools/logo.mjs` | převod loga z `brand/` do webu (inline SVG, favicon, PNG ikony) |
 
 Stránky (23): úvod, služby + 7 detailů, realizace + 4 detaily, o nás, časté dotazy, poradna + 3 články,
 kontakt s poptávkou, ochrana osobních údajů, 404.
 
 ## Identita
 
-- **Symbol „M-obvod“** — písmeno M jako jedna vodivá cesta (routing 90°/45°), dvě svorky na patách
-  a odbočka s limetkovým uzlem uprostřed. Žádný blesk ani žárovka.
+- **Logo** — dodal grafik (2026-12-05), zdroj v `brand/`: `malek-elektro-logo.svg`, `malek-elektro-logo-inverzni.svg`, `malek-elektro-symbol.svg`, `malek-elektro-symbol-inverzni.svg`. `npm run logo` z nich udělá web verze, favicon a PNG ikony.
 - **Barvy** — Graphite `#111820`, Electric Lime `#C5FA35`, Off White `#F4F5F0`, Steel Grey `#89949E`. Limetka nikdy jako text na světlém pozadí — jen podklad, štítek, zvýrazňovač, tlačítko; na tmavém i jako text a záře.
 - **Písmo** — Archivo (rozšířený řez přes osu `wdth` pro nadpisy), JetBrains Mono pro technické popisky.
-- **Soubory** — `dist/assets/brand/`: logo, logo-inverse, logo-stacked(-inverse), symbol(-inverse), favicon.svg, PNG ikony.
+- **Soubory na webu** — `dist/assets/brand/`: logo, logo-inverse, symbol, symbol-inverse, favicon.svg, PNG ikony.
 
 ## Otevřené body (k potvrzení s klientem)
 

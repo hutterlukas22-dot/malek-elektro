@@ -15,9 +15,9 @@ export function ctx(path) {
 }
 
 export function logoSvg(cls = 'logo') {
-  return `<svg class="${cls}" viewBox="0 0 ${logo.w} 64" aria-hidden="true">${logo.body}</svg>`;
+  return `<svg class="${cls}" viewBox="${logo.logo.vb}" aria-hidden="true">${logo.logo.body}</svg>`;
 }
-export const symbolSvg = (cls = 'sym') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 46V14l22 22 22-22v32" fill="none" stroke="currentColor" stroke-width="6" stroke-miterlimit="10"/><circle cx="10" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="54" cy="51" r="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M32 36v8" stroke="currentColor" stroke-width="6"/><circle cx="32" cy="50" r="5.5" fill="var(--volt)" stroke="currentColor" stroke-width="2.5"/></svg>`;
+export const symbolSvg = (cls = 'sym') => `<svg class="${cls}" viewBox="${logo.symbol.vb}" aria-hidden="true">${logo.symbol.body}</svg>`;
 
 export function pic(c, name, alt, { cls = '', sizes = '100vw', eager = false } = {}) {
   const b = c.u(`assets/img/${name}`);
@@ -97,7 +97,7 @@ export function header(c, active = '') {
 </header>
 <div class="mnav" id="mnav" hidden data-mnav>
   <nav aria-label="Mobilní navigace"><ol>
-    ${nav.map((n, i) => `<li><a href="${c.u(n.href)}"><span class="mono">0${i + 1}</span>${n.label}</a></li>`).join('')}
+    ${nav.map(n => `<li><a href="${c.u(n.href)}">${n.label}</a></li>`).join('')}
   </ol></nav>
   <div class="mnav__foot"><a class="mono" href="${company.phoneHref}">${company.phone}</a><a class="mono" href="mailto:${company.email}">${company.email}</a><a class="btn btn--volt" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a></div>
 </div>`;

@@ -739,3 +739,9 @@ body.menu-open .hdr__logo { color: var(--paper); }
 }
 
 .cert + .svc { padding-top: var(--sec); }
+
+/* nové logo: limetka v logu — tmavší na světlém, zářivá na tmavém */
+:root { --logo-acc: #96ba13; }
+.ftr, .circuit, .cta, .values, .mnav, body.menu-open .hdr__logo { --logo-acc: var(--volt); }
+.ticker__sym { width: 34px; height: 24px; }
+.qf__sym { width: 96px; height: 64px; }
