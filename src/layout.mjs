@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { company, services, nav } from './data.mjs';
 
 const logo = JSON.parse(readFileSync(new URL('./logo-inline.json', import.meta.url), 'utf8'));
-export const VERSION = '4';
+export const VERSION = '5';
 
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -124,7 +124,7 @@ export function footer(c) {
   <div class="wrap">
     <div class="ftr__top">
       <a class="ftr__logo" href="${c.u('')}" aria-label="Málek Elektro">${logoSvg()}</a>
-      <p class="ftr__claim">Elektroinstalace, rozvaděče, projekce DSPS a revize. Břeclav a jižní Morava.</p>
+      <p class="ftr__claim">Elektroinstalace, rozvaděče, projekce DSPS a revize. Břeclav, Brno a jižní Morava.</p>
     </div>
     <div class="ftr__grid">
       <div><p class="label">Kontakt</p><ul class="ftr__list">
@@ -133,7 +133,7 @@ export function footer(c) {
         <li>${company.street}<br>${company.zip} ${company.city}</li></ul></div>
       <div><p class="label">Služby</p><ul class="ftr__list">${services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}">${s.name}</a></li>`).join('')}</ul></div>
       <div><p class="label">Web</p><ul class="ftr__list">${nav.filter(n => !n.mega).map(n => `<li><a href="${c.u(n.href)}">${n.label}</a></li>`).join('')}<li><a href="${c.u('ochrana-osobnich-udaju/')}">Ochrana osobních údajů</a></li></ul></div>
-      <div><p class="label">Firma</p><ul class="ftr__list"><li>${company.person}</li><li>IČ: ${company.ico}</li><li>Působnost: Břeclavsko, Mikulovsko, Hodonínsko</li></ul></div>
+      <div><p class="label">Firma</p><ul class="ftr__list"><li>${company.person}</li><li>IČ: ${company.ico}</li><li>Působnost: Břeclavsko, Brno a okolí</li><li><a href="${c.u('o-nas/')}#opravneni">Oprávnění TIČR 12468/25/EZ-M,O-E2A</a></li></ul></div>
     </div>
     <div class="ftr__bottom mono"><span>© ${new Date().getFullYear()} Málek Elektro</span><span class="ftr__coords">48.7590° N / 16.8820° E</span><a href="#obsah" data-top>Nahoru ↑</a></div>
   </div>
@@ -179,3 +179,26 @@ export const stepIcon = (title, i = 0) => {
   const k = (STEP_RULES.find(([re]) => re.test(title)) || [, ['look', 'plan', 'tool', 'check'][i % 4]])[1];
   return `<span class="circuit__node"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true">${STEP_I[k]}</svg></span>`;
 };
+
+// Oprávnění TIČR — blok na dobře viditelném místě (úvod, O nás)
+export const certBlock = (c, { id = 'opravneni' } = {}) => `<section class="cert" id="${id}">
+  <div class="cert__in wrap">
+    <div class="cert__text" data-reveal>
+      <p class="label">Oprávnění / TIČR</p>
+      <h2 class="sec-title">Oprávnění k montáži a opravám vyhrazených elektrických zařízení</h2>
+      <p class="cert__lead">Odbornou způsobilost ověřila Technická inspekce ČR. Oprávnění třídy E2A pokrývá zařízení do 1 kV střídavého a 1,5 kV stejnosměrného napětí včetně hromosvodů — tedy běžné elektroinstalace domů, bytů i firem.</p>
+      <dl class="cert__dl mono">
+        <div><dt>Vydala</dt><dd>Technická inspekce České republiky</dd></div>
+        <div><dt>Ev. č.</dt><dd>12468/25/EZ-M,O-E2A</dd></div>
+        <div><dt>Držitel</dt><dd>Jiří Málek, IČ 23648139</dd></div>
+        <div><dt>Rozsah</dt><dd>Montáž a opravy vyhrazených elektrických zařízení, třída E2A</dd></div>
+        <div><dt>Platnost</dt><dd>10 let, rozhodnutí z 10. 11. 2025</dd></div>
+      </dl>
+      <a class="link" href="${c.u('assets/img/ticr-opravneni-1200.webp')}" target="_blank" rel="noopener">Zobrazit rozhodnutí o oprávnění ${arrow()}</a>
+    </div>
+    <a class="cert__doc" href="${c.u('assets/img/ticr-opravneni-1200.webp')}" target="_blank" rel="noopener" data-reveal aria-label="Rozhodnutí TIČR o vydání oprávnění, zvětšit">
+      <img src="${c.u('assets/img/ticr-opravneni-600.webp')}" srcset="${c.u('assets/img/ticr-opravneni-600.webp')} 600w, ${c.u('assets/img/ticr-opravneni-1200.webp')} 1200w" sizes="(min-width: 960px) 30vw, 80vw" alt="Rozhodnutí Technické inspekce ČR o vydání oprávnění pro Jiřího Málka, ev. č. 12468/25/EZ-M,O-E2A" loading="lazy" decoding="async">
+      <span class="cert__seal mono">TIČR / E2A</span>
+    </a>
+  </div>
+</section>`;

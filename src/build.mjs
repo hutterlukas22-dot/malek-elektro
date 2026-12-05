@@ -3,7 +3,7 @@ import { mkdirSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { company, services, faq, projects, posts } from './data.mjs';
-import { ctx, head, header, footer, cta, pic, icon, arrow, esc, crumbs, business, symbolSvg, stepIcon } from './layout.mjs';
+import { ctx, head, header, footer, cta, pic, icon, arrow, esc, crumbs, business, symbolSvg, stepIcon, certBlock } from './layout.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
@@ -43,11 +43,12 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   const body = `
 <section class="hero">
   <div class="hero__text">
-    <p class="label hero__label" data-reveal>Elektrikář / Břeclav a jižní Morava</p>
+    <p class="label hero__label" data-reveal>Elektrikáři / Břeclav, Brno a jižní Morava</p>
     <h1 class="hero__title" data-split>Elektroinstalace, kterou nebudete řešit dvakrát.</h1>
   </div>
   <div class="hero__side">
-    <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od jednoho elektrikáře. Pro rodinné domy, byty a rekonstrukce na Břeclavsku.</p>
+    <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od jednoho elektrikáře. Pro rodinné domy, byty a rekonstrukce na Břeclavsku a v Brně.</p>
+    <a class="hero__cert mono" href="#opravneni" data-reveal><span>TIČR</span>Oprávnění k montáži a opravám VTZ, ev. č. 12468/25/EZ-M,O-E2A</a>
     <div class="hero__actions" data-reveal>
       <a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a>
       <a class="btn btn--ghost btn--lg" href="${c.u('sluzby/')}">Co děláme</a>
@@ -69,10 +70,11 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   <p class="statement__text" data-split>Jeden člověk odpovídá za celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
   <figure class="statement__img" data-reveal data-parallax>${pic(c, 'elektrikar', 'Elektrikář na žebříku při montáži elektroinstalace v novém domě', { sizes: '(min-width: 960px) 34vw, 100vw' })}</figure>
   <div class="statement__aside" data-reveal>
-    <p>Málek Elektro je elektroinstalační firma <strong>${company.person}a</strong> z Břeclavi. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
+    <p>Málek Elektro je elektroinstalační firma <strong>${company.person}a</strong> z Břeclavi. Jsme tři elektrikáři, každý samostatně jako OSVČ, a pracujeme na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
     <a class="link" href="${c.u('o-nas/')}">Více o nás ${arrow()}</a>
   </div>
 </section>
+${certBlock(c)}
 
 <section class="svc wrap" data-hover-preview>
   <header class="sec-head">
@@ -138,15 +140,15 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
 <section class="area wrap">
   <div class="area__text">
     <p class="label">Působnost</p>
-    <h2 class="sec-title">Břeclav<br>a okolí</h2>
-    <p class="area__lead">Sídlíme v Břeclavi a pracujeme především na Břeclavsku, Mikulovsku a Hodonínsku. Jsme blízko, takže na prohlídku i opravu přijedeme rychle.</p>
+    <h2 class="sec-title">Břeclav, Brno<br>a okolí</h2>
+    <p class="area__lead">Sídlíme v Břeclavi a pracujeme na Břeclavsku, Mikulovsku a Hodonínsku i v Brně a okolí. Jsme blízko, takže na prohlídku i opravu přijedeme rychle.</p>
     <ul class="area__list mono">${company.area.map(a => `<li>${a}</li>`).join('')}</ul>
   </div>
   <figure class="area__map" data-reveal>
-    <div class="area__leaflet" data-map role="img" aria-label="Mapa oblasti působnosti Málek Elektro kolem Břeclavi"
-      data-points='${JSON.stringify([['Břeclav', 48.7590, 16.8820, 1], ['Poštorná', 48.7392, 16.8597], ['Charvátská N. Ves', 48.7735, 16.8610], ['Lednice', 48.7999, 16.8035], ['Valtice', 48.7406, 16.7550], ['Mikulov', 48.8056, 16.6378], ['Podivín', 48.8250, 16.8484], ['Rakvice', 48.8580, 16.8130], ['Velké Bílovice', 48.8491, 16.8925], ['Hustopeče', 48.9408, 16.7376], ['Lanžhot', 48.7244, 16.9670], ['Hodonín', 48.8489, 17.1324]])}'
-      data-circle="48.832,16.885,23500"></div>
-    <figcaption class="mono">Okruh působnosti / cca 25 km kolem Břeclavi</figcaption>
+    <div class="area__leaflet" data-map role="img" aria-label="Mapa oblasti působnosti Málek Elektro kolem Břeclavi a Brna"
+      data-points='${JSON.stringify([['Břeclav', 48.7590, 16.8820, 1], ['Poštorná', 48.7392, 16.8597], ['Charvátská N. Ves', 48.7735, 16.8610], ['Lednice', 48.7999, 16.8035], ['Valtice', 48.7406, 16.7550], ['Mikulov', 48.8056, 16.6378], ['Podivín', 48.8250, 16.8484], ['Rakvice', 48.8580, 16.8130], ['Velké Bílovice', 48.8491, 16.8925], ['Hustopeče', 48.9408, 16.7376], ['Lanžhot', 48.7244, 16.9670], ['Hodonín', 48.8489, 17.1324], ['Brno', 49.1951, 16.6068, 1]])}'
+      data-circles='[[48.832,16.885,23500],[49.195,16.607,14000]]'></div>
+    <figcaption class="mono">Okruhy působnosti / Břeclavsko a Brno s okolím</figcaption>
   </figure>
 </section>
 
@@ -162,7 +164,7 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
 ${cta(c)}`;
   write('', page(c, {
     title: 'Málek Elektro — elektrikář Břeclav | Elektroinstalace, rozvaděče, DSPS, revize',
-    desc: 'Elektroinstalace rodinných domů a bytů, rekonstrukce, rozvaděče, opravy, projektová dokumentace DSPS a zajištění revizí. Jiří Málek, elektrikář z Břeclavi.',
+    desc: 'Elektroinstalace rodinných domů a bytů, rekonstrukce, rozvaděče, opravy, projektová dokumentace DSPS a zajištění revizí. Jiří Málek a tým elektrikářů z Břeclavi, působíme i v Brně.',
     schema: [business, faqSchema([faq[0], faq[2], faq[9], faq[11]])], bodyClass: 'is-home',
   }, '', body), { priority: '1.0' });
 }
@@ -297,6 +299,7 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
   <p class="statement__text statement__text--sm" data-split>Málek Elektro vede ${company.person} z Břeclavi. Firma stojí na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
   <div class="statement__aside" data-reveal>
     <p>Zajišťujeme kompletní elektroinstalační služby — od montáže domovních rozvaděčů přes opravy a výměny jističů, zásuvek a osvětlení až po projektovou dokumentaci DSPS a zajištění revizí. Zákazník má jednoho člověka, který odpovídá za celek.</p>
+    <p>Jsme tři elektrikáři. Každý pracuje samostatně na vlastní živnostenský list (OSVČ), na větších zakázkách spolupracujeme. Působíme na Břeclavsku i v Brně a okolí.</p>
   </div>
 </section>
 <section class="values">
@@ -313,10 +316,13 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
     <div><dt>Odpovědná osoba</dt><dd>${company.person}</dd></div>
     <div><dt>IČ</dt><dd>${company.ico}</dd></div>
     <div><dt>Sídlo</dt><dd>${company.street}, ${company.zip} ${company.city}</dd></div>
-    <div><dt>Působnost</dt><dd>Břeclavsko, Mikulovsko, Hodonínsko</dd></div>
+    <div><dt>Působnost</dt><dd>Břeclavsko, Mikulovsko, Hodonínsko, Brno a okolí</dd></div>
+    <div><dt>Tým</dt><dd>3 elektrikáři, každý samostatně jako OSVČ</dd></div>
+    <div><dt>Oprávnění</dt><dd>TIČR 12468/25/EZ-M,O-E2A</dd></div>
   </dl>
   <figure class="facts__img" data-reveal>${pic(c, 'r-drazky-popisky', 'Vyznačené přívody pro LED osvětlení, indukci a troubu při rekonstrukci kuchyně', { sizes: '(min-width: 900px) 50vw, 100vw' })}</figure>
 </section>
+${certBlock(c)}
 ${cta(c)}`;
   write('o-nas/', page(c, { title: 'O nás — Jiří Málek, elektrikář Břeclav', desc: `Málek Elektro vede ${company.person} z Břeclavi. Elektroinstalace, rozvaděče, DSPS a revize s odpovědností za celek.`, schema: [business, cr.schema] }, 'o-nas/', body), { priority: '0.7' });
 }

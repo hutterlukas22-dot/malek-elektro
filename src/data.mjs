@@ -15,7 +15,7 @@ export const company = {
   domain: 'https://www.malek-elektro.cz',
   geo: { lat: 48.7590, lng: 16.8820 },
   // Předpoklad návrhu (původní web oblast neuvádí) — potvrdit s klientem
-  area: ['Břeclav', 'Poštorná', 'Charvátská Nová Ves', 'Lednice', 'Valtice', 'Mikulov', 'Podivín', 'Velké Bílovice',
+  area: ['Břeclav', 'Brno', 'Poštorná', 'Charvátská Nová Ves', 'Lednice', 'Valtice', 'Mikulov', 'Podivín', 'Velké Bílovice',
     'Hustopeče', 'Lanžhot', 'Rakvice', 'Hodonín'],
 };
 
@@ -118,7 +118,8 @@ export const faq = [
   { q: 'Odstraníte závady, které zjistí revize?', a: 'Ano. Zjištěné závady opravíme a zajistíme opakované ověření, abyste měli čistou revizní zprávu.', cat: 'Revize' },
   { q: 'Co je DSPS a kdy ji potřebuji?', a: 'DSPS je dokumentace skutečného provedení stavby. Zachycuje, jak byla elektroinstalace skutečně provedena, a předkládá se zejména u kontrolní prohlídky novostavby. Hodí se i pro budoucí úpravy.', cat: 'Projekt a dokumentace' },
   { q: 'Zpracujete DSPS i na instalaci, kterou jste nedělali?', a: 'Ano, po zaměření skutečného stavu. Pokud chybí fotodokumentace tras, ověříme je měřením a podle dostupných podkladů.', cat: 'Projekt a dokumentace' },
-  { q: 'V jaké oblasti působíte?', a: 'Sídlíme v Břeclavi a pracujeme především na Břeclavsku — v Břeclavi, Mikulově, Valticích, Lednici, Podivíně, Hustopečích, Hodoníně a okolních obcích. U větších zakázek se domluvíme i na vzdálenějších místech.', cat: 'Cena a termíny' },
+  { q: 'V jaké oblasti působíte?', a: 'Sídlíme v Břeclavi a pracujeme na Břeclavsku i v Brně a okolí — v Břeclavi, Mikulově, Valticích, Lednici, Podivíně, Hustopečích, Hodoníně a okolních obcích. U větších zakázek se domluvíme i na vzdálenějších místech.', cat: 'Cena a termíny' },
+  { q: 'Kolik vás je?', a: 'Jsme tři elektrikáři. Každý pracuje samostatně na vlastní živnostenský list (OSVČ) a na větších zakázkách spolupracujeme. Na každé zakázce se domlouváte s jedním konkrétním elektrikářem, který za ni odpovídá.', cat: 'Cena a termíny' },
   { q: 'Jak rychle můžete přijet?', a: 'Termín závisí na aktuální vytíženosti a rozsahu zakázky. Po odeslání poptávky se vám ozveme a navrhneme nejbližší možný termín prohlídky.', cat: 'Cena a termíny' },
 ];
 
