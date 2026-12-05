@@ -146,9 +146,9 @@ ${certBlock(c)}
   </div>
   <figure class="area__map" data-reveal>
     <div class="area__leaflet" data-map role="img" aria-label="Mapa oblasti působnosti Málek Elektro kolem Břeclavi a Brna"
-      data-points='${JSON.stringify([['Břeclav', 48.7590, 16.8820, 1], ['Poštorná', 48.7392, 16.8597], ['Charvátská N. Ves', 48.7735, 16.8610], ['Lednice', 48.7999, 16.8035], ['Valtice', 48.7406, 16.7550], ['Mikulov', 48.8056, 16.6378], ['Podivín', 48.8250, 16.8484], ['Rakvice', 48.8580, 16.8130], ['Velké Bílovice', 48.8491, 16.8925], ['Hustopeče', 48.9408, 16.7376], ['Lanžhot', 48.7244, 16.9670], ['Hodonín', 48.8489, 17.1324], ['Brno', 49.1951, 16.6068, 1]])}'
-      data-circles='[[48.832,16.885,23500],[49.195,16.607,14000]]'></div>
-    <figcaption class="mono">Okruhy působnosti / Břeclavsko a Brno s okolím</figcaption>
+      data-points='${JSON.stringify([["Břeclav",48.759,16.882,1],["Brno",49.1951,16.6068],["Mikulov",48.8056,16.6378],["Valtice",48.7406,16.755],["Hustopeče",48.9408,16.7376],["Hodonín",48.8489,17.1324],["Lanžhot",48.7244,16.967]])}'
+      data-area='[[49.3,16.47],[49.34,16.6],[49.31,16.72],[49.25,16.8],[49.22,16.93],[49.12,16.98],[49.05,17.1],[48.96,17.13],[48.9,17.2],[48.855,17.165],[48.8,17.1],[48.76,17.02],[48.71,16.985],[48.635,16.945],[48.67,16.9],[48.71,16.86],[48.725,16.8],[48.73,16.74],[48.75,16.68],[48.78,16.62],[48.795,16.55],[48.82,16.48],[48.88,16.44],[48.94,16.49],[49,16.42],[49.08,16.36],[49.17,16.4],[49.24,16.4]]'></div>
+    <figcaption class="mono">Oblast působnosti / od Břeclavi po Brno</figcaption>
   </figure>
 </section>
 

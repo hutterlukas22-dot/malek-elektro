@@ -119,16 +119,16 @@ document.querySelectorAll('[data-map]').forEach(el => {
   });
   const init = async () => {
     await load();
-    const L = window.L, pts = JSON.parse(el.dataset.points), circles = JSON.parse(el.dataset.circles);
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([circles[0][0], circles[0][1]], 9);
+    const L = window.L, pts = JSON.parse(el.dataset.points);
+    // nepravidelná oblast: obrys vyhlazený Chaikinem (zůstává uvnitř zadaných bodů, tedy na české straně hranice)
+    let poly = JSON.parse(el.dataset.area);
+    for (let k = 0; k < 1; k++) poly = poly.flatMap((p, i) => { const q = poly[(i + 1) % poly.length]; return [[p[0] * .75 + q[0] * .25, p[1] * .75 + q[1] * .25], [p[0] * .25 + q[0] * .75, p[1] * .25 + q[1] * .75]]; });
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView(poly[0], 9);
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-    let bounds;
-    circles.forEach(([clat, clng, r]) => {
-      L.circle([clat, clng], { radius: r, color: '#111820', weight: 7, opacity: .9, fill: false, interactive: false }).addTo(map);
-      const ring = L.circle([clat, clng], { radius: r, color: '#C5FA35', weight: 4, fillColor: '#C5FA35', fillOpacity: .16, interactive: false }).addTo(map);
-      bounds = bounds ? bounds.extend(ring.getBounds()) : L.latLngBounds(ring.getBounds().getSouthWest(), ring.getBounds().getNorthEast());
-    });
+    L.polygon(poly, { color: '#111820', weight: 7, opacity: .9, fill: false, interactive: false }).addTo(map);
+    const area = L.polygon(poly, { color: '#C5FA35', weight: 4, fillColor: '#C5FA35', fillOpacity: .18, interactive: false }).addTo(map);
+    const bounds = area.getBounds();
     pts.forEach(([n, lat, lng, main]) => {
       L.circleMarker([lat, lng], main ? { radius: 10, color: '#111820', weight: 3, fillColor: '#C5FA35', fillOpacity: 1 } : { radius: 5, color: '#111820', weight: 2, fillColor: '#F4F5F0', fillOpacity: 1 })
         .addTo(map).bindTooltip(n, { permanent: true, direction: 'right', offset: [main ? 8 : 4, 0], className: 'map-lbl' + (main ? ' map-lbl--main' : '') });
