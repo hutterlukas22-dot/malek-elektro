@@ -119,18 +119,22 @@ document.querySelectorAll('[data-map]').forEach(el => {
   });
   const init = async () => {
     await load();
-    const L = window.L, pts = JSON.parse(el.dataset.points), [clat, clng, r] = el.dataset.circle.split(',').map(Number);
-    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([clat, clng], 10);
+    const L = window.L, pts = JSON.parse(el.dataset.points), circles = JSON.parse(el.dataset.circles);
+    const map = L.map(el, { scrollWheelZoom: false, zoomControl: true, attributionControl: true }).setView([circles[0][0], circles[0][1]], 9);
     map.attributionControl.setPrefix(false);
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
-    L.circle([clat, clng], { radius: r, color: '#111820', weight: 7, opacity: .9, fill: false, interactive: false }).addTo(map);
-    const ring = L.circle([clat, clng], { radius: r, color: '#C5FA35', weight: 4, fillColor: '#C5FA35', fillOpacity: .16, interactive: false }).addTo(map);
+    let bounds;
+    circles.forEach(([clat, clng, r]) => {
+      L.circle([clat, clng], { radius: r, color: '#111820', weight: 7, opacity: .9, fill: false, interactive: false }).addTo(map);
+      const ring = L.circle([clat, clng], { radius: r, color: '#C5FA35', weight: 4, fillColor: '#C5FA35', fillOpacity: .16, interactive: false }).addTo(map);
+      bounds = bounds ? bounds.extend(ring.getBounds()) : L.latLngBounds(ring.getBounds().getSouthWest(), ring.getBounds().getNorthEast());
+    });
     pts.forEach(([n, lat, lng, main]) => {
       L.circleMarker([lat, lng], main ? { radius: 10, color: '#111820', weight: 3, fillColor: '#C5FA35', fillOpacity: 1 } : { radius: 5, color: '#111820', weight: 2, fillColor: '#F4F5F0', fillOpacity: 1 })
         .addTo(map).bindTooltip(n, { permanent: true, direction: 'right', offset: [main ? 8 : 4, 0], className: 'map-lbl' + (main ? ' map-lbl--main' : '') });
     });
-    map.fitBounds(ring.getBounds(), { padding: [12, 12] });
-    addEventListener('resize', () => map.fitBounds(ring.getBounds(), { padding: [12, 12] }));
+    map.fitBounds(bounds, { padding: [12, 12] });
+    addEventListener('resize', () => map.fitBounds(bounds, { padding: [12, 12] }));
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init().catch(() => {}); } }, { rootMargin: '400px' }).observe(el);
 });
