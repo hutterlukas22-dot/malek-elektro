@@ -330,10 +330,18 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .feature__body p:not(.post__meta) { color: var(--text-2); margin: 0 0 2rem; }
 
 /* ───────── CTA ───────── */
-.cta { background: var(--ink); color: var(--paper); padding-block: var(--sec); position: relative; overflow: hidden; }
-.cta__trace { position: absolute; left: 0; right: 0; top: 2.4rem; height: 80px; opacity: .9; }
+.cta { background: var(--ink); color: var(--paper); padding-block: calc(var(--sec) + 56px); position: relative; overflow: hidden; }
+.cta__trace { position: absolute; left: 0; right: 0; height: clamp(50px, 5vw, 76px); pointer-events: none; }
+.cta__trace--top { top: clamp(1rem, 2.4vw, 2.2rem); }
+.cta__trace--bottom { bottom: clamp(1rem, 2.4vw, 2.2rem); }
 .cta__trace svg { width: 100%; height: 100%; }
 .cta__trace path { stroke-width: 1.5; }
+.cta__trace .flow { filter: drop-shadow(0 0 4px rgba(197, 250, 53, .7)); }
+/* svítící záblesky běžící po vodičích (jako na úvodu) */
+.cta__comet { fill: none; stroke: #E9FFB0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .07 .93; stroke-dashoffset: .07; vector-effect: non-scaling-stroke; filter: blur(1px); animation: comet var(--dur, 6s) linear var(--del, 0s) infinite; }
+.cta__comet--halo { stroke: var(--volt); stroke-width: 14; opacity: .55; filter: blur(7px); }
+@keyframes comet { from { stroke-dashoffset: .07; } to { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .cta__comet { display: none; } }
 .cta .label { color: rgba(244, 245, 240, .5); }
 .cta__title { font-size: clamp(2rem, 3.8vw, 4rem); max-width: 18ch; margin-bottom: 2.4rem; color: var(--paper); }
 .cta__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.4rem 2.6rem; }
