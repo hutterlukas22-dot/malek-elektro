@@ -93,7 +93,7 @@ export const services = [
     faq: [9, 10, 1],
   },
   {
-    slug: 'revize-elektroinstalace', num: '07', img: 'revize-zprava',
+    slug: 'revize-elektroinstalace', num: '07', img: 'revize-rz',
     name: 'Zajištění revizí elektroinstalací',
     short: 'Výchozí i pravidelné revize ve spolupráci s revizním technikem. Revizní zprávu dostanete bez starostí.',
     title: 'Revize elektroinstalace — zajištění | Málek Elektro Břeclav',
@@ -202,7 +202,7 @@ export const posts = [
     ],
   },
   {
-    slug: 'revize-elektroinstalace-co-cekat', img: 'revize-zprava', date: '2026-10-07', read: '4 min',
+    slug: 'revize-elektroinstalace-co-cekat', img: 'revize-rz', date: '2026-10-07', read: '4 min',
     title: 'Revize elektroinstalace: co čekat a jak se připravit',
     desc: 'Výchozí a pravidelná revize, co revizní technik kontroluje a jak mít revizní zprávu bez závad napoprvé.',
     body: [
