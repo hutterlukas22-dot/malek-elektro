@@ -1,4 +1,4 @@
-﻿/* ==========================================================================
+/* ==========================================================================
    Málek Elektro — design systém
    Grafit + papír + měď. Archivo (šířková osa wdth) + JetBrains Mono.
    Vizuální motiv: vodivá cesta s uzly (z loga „M-obvod“).
@@ -731,3 +731,5 @@ body.menu-open .hdr__logo { color: var(--paper); }
   .cert__doc { max-width: 420px; margin-top: 1rem; }
   .cert__seal { right: 8px; }
 }
+
+.cert + .svc { padding-top: var(--sec); }
