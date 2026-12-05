@@ -163,11 +163,11 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .hero__trace { grid-column: 7 / 13; grid-row: 1; align-self: end; width: 100%; height: clamp(60px, 7vw, 110px); margin-bottom: 1.2rem; z-index: 1; pointer-events: none; overflow: visible; }
 .hero__trace path { fill: none; vector-effect: non-scaling-stroke; }
 .hero__wire { stroke: var(--ink); stroke-width: 1.5; opacity: .55; }
-/* puls proudu: krátký svítící úsek běží po vodiči */
-.hero__pulse { stroke: var(--volt); stroke-width: 3; stroke-linecap: round; stroke-dasharray: .14 .86; stroke-dashoffset: 1; filter: drop-shadow(0 0 4px rgba(197, 250, 53, .9)) drop-shadow(0 0 10px rgba(197, 250, 53, .6)); animation: pulse 2.6s cubic-bezier(.45, 0, .55, 1) infinite; }
-.hero__pulse--edge { stroke: var(--ink); stroke-width: 6; filter: none; }
-@keyframes pulse { from { stroke-dashoffset: 1; } to { stroke-dashoffset: -.14; } }
-@media (prefers-reduced-motion: reduce) { .hero__pulse { animation: none; stroke-dasharray: none; opacity: .6; } }
+/* proud: rozmazaná svítící tečka běží po vodiči rovnoměrně dokola */
+.hero__dot { stroke: var(--volt); stroke-width: 9; stroke-linecap: round; stroke-dasharray: .004 .996; stroke-dashoffset: 0; filter: drop-shadow(0 0 1.5px rgba(17, 24, 32, .55)) drop-shadow(0 0 6px rgba(197, 250, 53, .95)); animation: current 3.2s linear infinite; }
+.hero__dot--halo { stroke-width: 26; opacity: .45; filter: blur(5px); }
+@keyframes current { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@media (prefers-reduced-motion: reduce) { .hero__dot { animation: none; opacity: 0; } }
 .hero__spec { list-style: none; margin: 2rem 0 0; padding: 1.2rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; border-top: 1px solid var(--line); }
 .hero__spec li { display: flex; gap: .6rem; color: var(--ink); }
 

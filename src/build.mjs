@@ -60,7 +60,7 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   <figure class="hero__media">
     ${pic(c, 'r-elektromerovy-rozvadec', 'Nový elektroměrový rozvaděč s hlavním jističem a vypínačem instalace', { eager: true, sizes: '(min-width: 900px) 58vw, 100vw' })}
   </figure>
-  <svg class="hero__trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="hero__wire" d="M0 12H520l70 76H1000"/><path class="hero__pulse hero__pulse--edge" pathLength="1" d="M0 12H520l70 76H1000"/><path class="hero__pulse" pathLength="1" d="M0 12H520l70 76H1000"/></svg>
+  <svg class="hero__trace" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><path class="hero__wire" d="M0 12H520l70 76H1000"/><path class="hero__dot hero__dot--halo" pathLength="1" d="M0 12H520l70 76H1000"/><path class="hero__dot" pathLength="1" d="M0 12H520l70 76H1000"/></svg>
 </section>
 
 <div class="ticker" aria-hidden="true"><div class="ticker__track">${Array(2).fill(services.map(s => `<span>${s.name}</span>${symbolSvg('ticker__sym')}`).join('')).join('')}</div></div>
