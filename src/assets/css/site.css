@@ -160,7 +160,7 @@ body.menu-open .hdr__logo { color: var(--paper); }
 @keyframes heroImg { to { transform: scale(1); } }
 .hero__media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,24,32,.35), transparent 25%, transparent 70%, rgba(17,24,32,.55)); }
 .hero__cap { position: absolute; left: 1.4rem; bottom: 1.2rem; z-index: 2; color: var(--paper); display: flex; gap: 1.4rem; opacity: .85; }
-.hero__trace { grid-column: 7 / 13; grid-row: 1; align-self: end; width: 100%; height: clamp(60px, 7vw, 110px); margin-bottom: 1.2rem; z-index: 1; pointer-events: none; overflow: visible; }
+.hero__trace { display: block; width: calc(100% + var(--gut)); height: clamp(70px, 6.5vw, 100px); margin: -.4rem 0 calc(clamp(70px, 6.5vw, 100px) * -1 + 1.4rem); position: relative; z-index: -1; pointer-events: none; overflow: visible; }
 .hero__trace path { fill: none; vector-effect: non-scaling-stroke; }
 .hero__wire { stroke: var(--ink); stroke-width: 1.5; opacity: .55; }
 /* proud: rozmazaná svítící tečka běží po vodiči rovnoměrně dokola */
