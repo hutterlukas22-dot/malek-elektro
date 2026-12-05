@@ -106,7 +106,8 @@ export function header(c, active = '') {
 export function cta(c, { title = 'Máte projekt nebo závadu? Pošlete poptávku.', service = '' } = {}) {
   const q = service ? `?sluzba=${service}` : '';
   return `<section class="cta" data-reveal>
-  <div class="cta__trace" aria-hidden="true"><svg viewBox="0 0 1600 120" preserveAspectRatio="none"><path class="flow" d="M0 60H520l40-40h300l40 40H1600"/></svg></div>
+  <div class="cta__trace cta__trace--top" aria-hidden="true"><svg viewBox="0 0 1600 100" preserveAspectRatio="none"><path class="flow" d="M0 18H1290l60 64H1600"/><path class="cta__comet cta__comet--halo" pathLength="1" style="--dur:5.5s;--del:0s" d="M0 18H1290l60 64H1600"/><path class="cta__comet" pathLength="1" style="--dur:5.5s;--del:0s" d="M0 18H1290l60 64H1600"/></svg></div>
+  <div class="cta__trace cta__trace--bottom" aria-hidden="true"><svg viewBox="0 0 1600 100" preserveAspectRatio="none"><path class="flow" d="M0 18H200l60 64H1600"/><path class="cta__comet cta__comet--halo" pathLength="1" style="--dur:6.5s;--del:-2.5s" d="M0 18H200l60 64H1600"/><path class="cta__comet" pathLength="1" style="--dur:6.5s;--del:-2.5s" d="M0 18H200l60 64H1600"/></svg></div>
   <div class="wrap cta__grid">
     <p class="label">Nezávazná poptávka</p>
     <h2 class="cta__title">${title}</h2>
