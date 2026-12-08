@@ -17,7 +17,23 @@ export const company = {
   // Předpoklad návrhu (původní web oblast neuvádí) — potvrdit s klientem
   area: ['Břeclav', 'Brno', 'Poštorná', 'Charvátská Nová Ves', 'Lednice', 'Valtice', 'Mikulov', 'Podivín', 'Velké Bílovice',
     'Hustopeče', 'Lanžhot', 'Rakvice', 'Hodonín'],
+  // Profily s hodnocením. Prázdný odkaz = profil se teprve zakládá (na webu „připravujeme“).
+  // Google: sem vložit odkaz „Požádat o recenze“ z Google Business Profilu, až bude založený.
+  profiles: {
+    firmy: 'https://www.firmy.cz/detail/13897336-elektroinstalace-malek-breclav.html',
+    google: '',
+  },
 };
+
+// Reference od klientů — doslovně, jen s opravou překlepů. Nové přidávat nahoru.
+// project = slug realizace, ke které reference patří (nepovinné), img = náhled (nepovinné)
+export const testimonials = [
+  {
+    name: 'Martin Tuček', place: 'Lednice', what: 'Elektroinstalace celého domu',
+    text: 'Jirka mi dělal elektřinu v celém domě v Lednici. Musím vyzdvihnout především preciznost jeho práce a dobrou komunikaci. Doporučuju.',
+    project: 'elektroinstalace-rodinneho-domu-lednice', img: 'l-lednice-rozvadec',
+  },
+];
 
 export const services = [
   {
@@ -126,6 +142,16 @@ export const faq = [
 // Realizace = SKUTEČNÉ fotky z galerie původního webu malek-elektro.cz (upscale 2× Magnific).
 // Texty jsou odvozené z fotek — lokalitu, rok a detaily doplnit s klientem (pole place/year jsou zatím prázdná).
 export const projects = [
+  {
+    slug: 'elektroinstalace-rodinneho-domu-lednice', img: 'l-lednice-obyvak',
+    gallery: ['l-lednice-rozvodnice-stavba', 'l-lednice-rozvadec', 'l-lednice-kuchyn', 'l-lednice-kuchyn-obyvak'],
+    name: 'Elektroinstalace celého rodinného domu', place: 'Lednice', type: 'Rodinný dům', year: '',
+    scope: ['Elektroinstalace', 'Rozvaděč', 'Zásuvky a osvětlení'], duration: '',
+    lead: 'Kompletní elektroinstalace rodinného domu v Lednici — od tras a rozvaděče po kuchyň a LED osvětlení pod trámovým stropem.',
+    before: 'Dům potřeboval elektroinstalaci v celém rozsahu: rozvody do všech místností, nový domovní rozvaděč a připravené přívody pro kuchyň a osvětlení.',
+    solution: 'Do zdi jsme osadili rozvodnici a svedli do ní chráničky všech obvodů. Rozvaděč jsme zapojili s přehledně uspořádanými a popsanými přístroji. V kuchyni jsou zásuvky a přívody podle linky a LED pásek pod skříňkami, v obytném prostoru nepřímé LED osvětlení podél trámů a závěsná světla.',
+    result: 'Hotový dům s čistou a přehlednou elektroinstalací. Klient vyzdvihl hlavně preciznost práce a komunikaci během zakázky.',
+  },
   {
     slug: 'rekonstrukce-elektroinstalace-bytu', img: 'r-rekonstrukce-drazky',
     gallery: ['r-drazky-popisky', 'r-rekonstrukce-kuchyn', 'r-rekonstrukce-koupelna', 'r-chodba-rekonstrukce', 'r-pokoj-po-omitkach', 'r-pokoj-pred-malovanim', 'r-kuchyn-hotovo', 'r-bytovy-dum'],

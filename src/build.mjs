@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync, copyFileSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { company, services, faq, projects, posts } from './data.mjs';
+import { company, services, faq, projects, posts, testimonials } from './data.mjs';
 import { ctx, head, header, footer, cta, pic, icon, arrow, esc, crumbs, business, symbolSvg, stepIcon, certBlock } from './layout.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -36,6 +36,34 @@ const postCard = (c, p) => `<a class="post" href="${c.u(`poradna/${p.slug}/`)}" 
   <h3 class="post__title">${p.title}</h3>
   <p class="post__desc">${p.desc}</p>
 </a>`;
+
+// Reference od klientů + odkazy na hodnocení (Firmy.cz, Google)
+const voice = (c, t) => `<figure class="voice" data-reveal>
+  ${t.img ? `<a class="voice__img" href="${c.u(`reference/${t.project}/`)}" tabindex="-1" aria-hidden="true">${pic(c, t.img, '', { sizes: '(min-width: 900px) 22vw, 40vw' })}</a>` : ''}
+  <div class="voice__body">
+    <blockquote class="voice__q"><p>${t.text}</p></blockquote>
+    <figcaption class="voice__who"><strong>${t.name}</strong><span class="mono">${[t.place, t.what].filter(Boolean).join(' / ')}</span></figcaption>
+    ${t.project ? `<a class="link" href="${c.u(`reference/${t.project}/`)}">Fotky z realizace ${arrow()}</a>` : ''}
+  </div>
+</figure>`;
+const rateCard = (name, note, url) => url
+  ? `<a class="rate" href="${url}" target="_blank" rel="noopener"><span class="rate__name">${name}</span><span class="rate__note">${note}</span>${arrow()}</a>`
+  : `<div class="rate rate--soon"><span class="rate__name">${name}</span><span class="rate__note">Profil právě zakládáme</span></div>`;
+const voices = c => `<section class="voices wrap" id="hodnoceni">
+  <header class="sec-head"><p class="label">Reference / Co říkají klienti</p><h2 class="sec-title">Slovo<br>od klientů</h2></header>
+  <div class="voices__grid">
+    <div class="voices__list">${testimonials.map(t => voice(c, t)).join('')}</div>
+    <aside class="voices__rate" data-reveal>
+      <p class="label">Hodnocení</p>
+      <h3>Další recenze najdete na Firmy.cz a Googlu</h3>
+      <p>Byli jste s námi spokojeni? Pár slov tam pomůže dalším lidem z okolí najít elektrikáře, kterému můžou věřit.</p>
+      <div class="voices__links">
+        ${rateCard('Firmy.cz', 'Recenze na Firmy.cz a Mapy.cz', company.profiles.firmy)}
+        ${rateCard('Google', 'Recenze na Mapách Google', company.profiles.google)}
+      </div>
+    </aside>
+  </div>
+</section>`;
 
 // ───────────────────────── ÚVOD
 {
@@ -116,6 +144,8 @@ ${certBlock(c)}
     ${projects.slice(0, 3).map((p, i) => projectCard(c, p, i, i === 0)).join('')}
   </div>
 </section>
+
+${voices(c)}
 
 <section class="field" aria-labelledby="field-t">
   <header class="wrap sec-head sec-head--row"><div><p class="label">Z terénu / skutečné zakázky</p><h2 class="sec-title" id="field-t">Práce, která<br>se pak zakryje</h2></div><p class="field__note">Fotografie přímo z našich zakázek. Trasy dokumentujeme před omítnutím — kvůli DSPS i vašemu klidu.</p></header>
@@ -250,6 +280,7 @@ ${cta(c, { title: `Poptejte ${s.name.charAt(0).toLowerCase() + s.name.slice(1)}.
 <section class="refs refs--all wrap">
   <div class="refs__grid">${projects.map((p, i) => projectCard(c, p, i, i === 0).replace('<a class="pcard', `<a data-scope="${esc(p.scope.join('|'))}" class="pcard`)).join('')}</div>
 </section>
+${voices(c)}
 ${cta(c, { title: 'Chcete podobný výsledek? Ozvěte se.' })}`;
   write('reference/', page(c, { title: 'Realizace a reference elektroinstalací', desc: 'Ukázky realizací Málek Elektro: elektroinstalace novostaveb, rekonstrukce bytů, výměny rozvaděčů a osvětlení na Břeclavsku.', schema: [cr.schema] }, 'reference/', body), { priority: '0.8' });
 
@@ -273,6 +304,7 @@ ${[['Typ', p.type], ['Lokalita', p.place], ['Rok', p.year], ['Délka', p.duratio
     ${[['Výchozí stav', p.before], ['Řešení', p.solution], ['Výsledek', p.result]].map(([t, d], k) => `<div class="pd__block" data-reveal><p class="mono pd__k">0${k + 1}</p><h2>${t}</h2><p>${d}</p></div>`).join('')}
   </div>
 </section>
+${testimonials.filter(t => t.project === p.slug).map(t => `<section class="pd-quote wrap" data-reveal><p class="label">Reference klienta</p><blockquote><p>${t.text}</p></blockquote><p class="pd-quote__who"><strong>${t.name}</strong><span class="mono">${t.place}</span></p></section>`).join('')}
 <section class="gallery wrap">
   ${p.gallery.map((g, k) => `<figure class="gallery__item gallery__item--${k % 3}" data-reveal>${pic(c, g, `${p.name} — fotografie ${k + 1}`, { sizes: '(min-width: 900px) 50vw, 100vw' })}</figure>`).join('')}
 </section>
