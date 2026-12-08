@@ -79,8 +79,8 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
     </div>
     <aside class="voices__rate" data-reveal>
       <p class="label">Hodnocení</p>
-      <h3>Další recenze najdete na Firmy.cz a Googlu</h3>
-      <p>Byli jste s námi spokojeni? Pár slov tam pomůže dalším lidem z okolí najít elektrikáře, kterému můžou věřit.</p>
+      <h3>Ohodnoťte nás na Firmy.cz nebo Googlu</h3>
+      <p>Byli jste spokojeni? Pár vět tam pomůže lidem z okolí vybrat elektrikáře.</p>
       <div class="voices__links">
         ${rateCard(c, { name: 'Firmy.cz', note: 'Recenze na Firmy.cz a Mapy.cz', url: company.profiles.firmy, logo: 'firmy' })}
         ${rateCard(c, { name: 'Google', note: 'Recenze na Mapách Google', url: company.profiles.google, logo: 'google' })}
@@ -100,14 +100,14 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
     <h1 class="hero__title" data-split>Elektroinstalace, kterou nebudete řešit dvakrát.</h1>
   </div>
   <div class="hero__side">
-    <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od party tří elektrikářů. Pro rodinné domy, byty a rekonstrukce na Břeclavsku a v Brně.</p>
-    <a class="hero__cert mono" href="#opravneni" data-reveal><span>TIČR</span>Oprávnění k montáži a opravám VTZ, ev. č. 12468/25/EZ-M,O-E2A</a>
+    <p class="hero__lead" data-reveal>Navrhneme, zapojíme, zdokumentujeme a zajistíme revizi. Tři elektrikáři z Břeclavi pro rodinné domy, byty a rekonstrukce — od Břeclavi po Brno.</p>
+    <a class="hero__cert mono" href="#opravneni" data-reveal><span>TIČR</span>Oprávnění k montáži a opravám elektrických zařízení, ev. č. 12468/25/EZ-M,O-E2A</a>
     <div class="hero__actions" data-reveal>
       <a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a>
-      <a class="btn btn--ghost btn--lg" href="${c.u('sluzby/')}">Co děláme</a>
+      <a class="btn btn--ghost btn--lg" href="${c.u('sluzby/')}">Prohlédnout služby</a>
     </div>
     <ul class="hero__spec mono" data-reveal>
-      <li><span>01</span>Projekt DSPS</li><li><span>02</span>Elektroinstalace</li><li><span>03</span>Rozvaděče</li><li><span>04</span>Revize</li>
+      <li><span>01</span>Elektroinstalace</li><li><span>02</span>Rozvaděče</li><li><span>03</span>Revize</li><li><span>04</span>Projekt DSPS</li>
     </ul>
   </div>
   <figure class="hero__media">
@@ -119,11 +119,12 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
 
 <section class="statement wrap">
   <p class="label" data-reveal>Přístup</p>
-  <p class="statement__text" data-split>Tři elektrikáři, jeden celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
+  <p class="statement__text" data-split>Jedna parta od prvního výkresu po revizní zprávu. Nemusíte hlídat, kdo za co odpovídá.</p>
   <figure class="statement__img" data-reveal data-parallax>${pic(c, 'elektrikar', 'Elektrikář na žebříku při montáži elektroinstalace v novém domě', { sizes: '(min-width: 960px) 34vw, 100vw' })}</figure>
   <div class="statement__aside" data-reveal>
-    <p>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem <strong>Jiřího Málka</strong>. Každý z nás má vlastní živnost, ale na zakázkách pracujeme společně — na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
-    <a class="link" href="${c.u('o-nas/')}">Více o nás ${arrow()}</a>
+    <p>Málek Elektro jsou tři elektrikáři z Břeclavi kolem <strong>Jiřího Málka</strong>. Každý máme vlastní živnost, na zakázkách pracujeme společně a vy se domlouváte s jedním z nás.</p>
+    <p>Elektroinstalaci navrhneme, zapojíme a zdokumentujeme tak, aby byla bezpečná, přehledná a připravená na fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
+    <a class="link" href="${c.u('o-nas/')}">Kdo jsme ${arrow()}</a>
   </div>
 </section>
 ${certBlock(c)}
@@ -147,13 +148,13 @@ ${certBlock(c)}
 <section class="circuit">
   <div class="wrap">
     <header class="sec-head sec-head--inv">
-      <p class="label">Postup / Celý obvod</p>
-      <h2 class="sec-title">Od výkresu<br>po revizní zprávu</h2>
+      <p class="label">Postup / 4 kroky</p>
+      <h2 class="sec-title">Jak spolupráce<br>probíhá</h2>
     </header>
     <div class="circuit__diagram" data-circuit>
       <svg class="circuit__line" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20H1200"/><path class="flow" d="M0 20H1200"/></svg>
       <ol class="circuit__steps">
-        ${[['Prohlídka', 'Přijedeme, projdeme objekt a vaše představy. Prohlídka a nabídka jsou zdarma.'], ['Návrh a nabídka', 'Rozkreslíme obvody a připravíme položkovou cenovou nabídku bez skrytých položek.'], ['Montáž', 'Rozvody, rozvaděč a kompletace. Čistě, s fotodokumentací tras a dle domluveného harmonogramu.'], ['Revize a DSPS', 'Předáme revizní zprávu a dokumentaci skutečného provedení. Hotovo pro kolaudaci.']].map(([t, d], i) => `<li data-reveal style="--d:${i}">${stepIcon(t, i)}<span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
+        ${[['Prohlídka', 'Přijedeme, projdeme objekt a zeptáme se, jak ho budete používat. Prohlídka i nabídka jsou zdarma.'], ['Návrh a nabídka', 'Rozkreslíme obvody a pošleme položkovou nabídku. Uvidíte, za co platíte.'], ['Montáž', 'Rozvody, rozvaděč a kompletace podle domluveného harmonogramu.'], ['Revize a DSPS', 'Předáme revizní zprávu a dokumentaci skutečného provedení. Připraveno ke kolaudaci.']].map(([t, d], i) => `<li data-reveal style="--d:${i}">${stepIcon(t, i)}<span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
       </ol>
     </div>
   </div>
@@ -172,7 +173,7 @@ ${certBlock(c)}
 ${voices(c)}
 
 <section class="field" aria-labelledby="field-t">
-  <header class="wrap sec-head sec-head--row"><div><p class="label">Z terénu / skutečné zakázky</p><h2 class="sec-title" id="field-t">Práce, která<br>se pak zakryje</h2></div><p class="field__note">Fotografie přímo z našich zakázek. Trasy dokumentujeme před omítnutím — kvůli DSPS i vašemu klidu.</p></header>
+  <header class="wrap sec-head sec-head--row"><div><p class="label">Z terénu / naše zakázky</p><h2 class="sec-title" id="field-t">Co pak<br>zakryje omítka</h2></div><p class="field__note">Trasy, krabice a rozvaděče dřív, než zmizí ve zdi. Fotky jsou přímo z našich zakázek.</p></header>
   <div class="field__track" data-drag>
     ${[['r-drazky-popisky', 'Vyznačené přívody kuchyně / LED, indukce, trouba'], ['r-rozvadec-novostavba', 'Rozvodnice v novostavbě'], ['r-drevostavba-trasy', 'Trasy v dřevostavbě'], ['r-elektromerovy-rozvadec', 'Nový elektroměrový rozvaděč'], ['r-rekonstrukce-kuchyn', 'Rekonstrukce kuchyně'], ['r-pripojka-vykop', 'Přívodní kabel ve výkopu'], ['r-puvodni-rozvadec', 'Původní stav před výměnou'], ['r-kuchyn-hotovo', 'Hotovo / kuchyň po rekonstrukci']].map(([img, t], k) => `<figure class="field__item">${pic(c, img, t, { sizes: '(min-width: 900px) 30vw, 80vw' })}<figcaption class="mono"><span>${String(k + 1).padStart(2, '0')}</span>${t}</figcaption></figure>`).join('')}
   </div>
@@ -185,7 +186,7 @@ ${voices(c)}
       <p class="label">Standard práce</p>
       <h2 class="sec-title">Poznáte to<br>na rozvaděči</h2>
       <dl class="principles__list">
-        ${[['Čisté trasy', 'Vodiče vedené rovně a v souladu s normou. Každá trasa zdokumentovaná fotografií před omítnutím.'], ['Popsané obvody', 'Každý jistič popsaný tak, abyste i po letech věděli, co vypínáte.'], ['Rezerva do budoucna', 'Místo v rozvaděči a připravené trasy pro fotovoltaiku, wallbox nebo tepelné čerpadlo.'], ['Dokumentace v ceně zakázky', 'Revizní zpráva a podklady k DSPS nejsou nadstandard, ale součást předání.']].map(([t, d], i) => `<div data-reveal><dt><span class="mono">0${i + 1}</span>${t}</dt><dd>${d}</dd></div>`).join('')}
+        ${[['Rovné trasy', 'Vodiče vedené podle normy. Každou trasu vyfotíme, než ji zakryje omítka.'], ['Popsané obvody', 'Každý jistič má popisek. I za deset let budete vědět, co vypínáte.'], ['Rezerva do budoucna', 'Volné místo v rozvaděči a připravené trasy pro fotovoltaiku, wallbox nebo tepelné čerpadlo.'], ['Dokumentace k předání', 'Revizní zprávu a podklady k DSPS dostanete spolu s hotovou prací.']].map(([t, d], i) => `<div data-reveal><dt><span class="mono">0${i + 1}</span>${t}</dt><dd>${d}</dd></div>`).join('')}
       </dl>
     </div>
   </div>
@@ -195,7 +196,7 @@ ${voices(c)}
   <div class="area__text">
     <p class="label">Působnost</p>
     <h2 class="sec-title">Břeclav, Brno<br>a okolí</h2>
-    <p class="area__lead">Sídlíme v Břeclavi a pracujeme na Břeclavsku, Mikulovsku a Hodonínsku i v Brně a okolí. Jsme blízko, takže na prohlídku i opravu přijedeme rychle.</p>
+    <p class="area__lead">Základnu máme v Břeclavi. Jezdíme po Břeclavsku, Mikulovsku a Hodonínsku i do Brna a okolí.</p>
     <ul class="area__list mono">${company.area.map(a => `<li>${a}</li>`).join('')}</ul>
   </div>
   <figure class="area__map" data-reveal>
@@ -218,7 +219,7 @@ ${voices(c)}
 ${cta(c)}`;
   write('', page(c, {
     title: 'Málek Elektro — elektrikář Břeclav | Elektroinstalace, rozvaděče, DSPS, revize',
-    desc: 'Elektroinstalace rodinných domů a bytů, rekonstrukce, rozvaděče, opravy, projektová dokumentace DSPS a zajištění revizí. Jiří Málek a tým elektrikářů z Břeclavi, působíme i v Brně.',
+    desc: 'Elektroinstalace domů a bytů, rekonstrukce, rozvaděče, opravy, dokumentace DSPS a revize. Tři elektrikáři z Břeclavi s oprávněním TIČR, působíme i v Brně.',
     schema: [business, faqSchema([faq[0], faq[2], faq[9], faq[11]])], bodyClass: 'is-home',
   }, '', body), { priority: '1.0' });
 }
@@ -231,7 +232,7 @@ ${cta(c)}`;
 <section class="phero wrap">
   ${cr.html}
   <h1 class="phero__title" data-split>Služby</h1>
-  <p class="phero__lead" data-reveal>Sedm služeb, jeden standard. Elektroinstalaci navrhneme, zapojíme, zdokumentujeme a zajistíme revizi — nemusíte koordinovat několik řemeslníků.</p>
+  <p class="phero__lead" data-reveal>Sedm služeb, jeden standard. Elektroinstalaci navrhneme, zapojíme, zdokumentujeme a zajistíme revizi — nemusíte shánět a koordinovat několik řemeslníků.</p>
 </section>
 <section class="svc-grid wrap">
   ${services.map((s, i) => `<a class="scard${i === 0 ? ' scard--wide' : ''}" href="${c.u(`sluzby/${s.slug}/`)}" data-reveal>
@@ -280,11 +281,11 @@ services.forEach((s, idx) => {
   ${faqList(sFaq, 0)}
 </section>
 <section class="related wrap">
-  <header class="sec-head sec-head--row"><div><p class="label">Navazující služby</p><h2 class="sec-title">Mohlo by se hodit</h2></div></header>
+  <header class="sec-head sec-head--row"><div><p class="label">Navazující služby</p><h2 class="sec-title">Často jde dohromady</h2></div></header>
   <div class="related__grid">${others.map(o => `<a class="rcard" href="${c.u(`sluzby/${o.slug}/`)}" data-reveal><span class="mono">${o.num}</span>${icon(o.slug)}<h3>${o.name}</h3><p>${o.short}</p>${arrow()}</a>`).join('')}</div>
 </section>
 <a class="nextpage" href="${c.u(`sluzby/${next.slug}/`)}"><span class="label">Další služba / ${next.num}</span><span class="nextpage__title">${next.name}</span>${arrow('arr nextpage__arr')}</a>
-${cta(c, { title: `Poptejte ${s.name.charAt(0).toLowerCase() + s.name.slice(1)}.`, service: s.slug })}`;
+${cta(c, { title: 'Napište, co potřebujete. Domluvíme prohlídku.', service: s.slug })}`;
   const svcSchema = { '@context': 'https://schema.org', '@type': 'Service', name: s.name, description: s.desc, serviceType: s.name, provider: { '@id': company.domain + '/#firma' }, areaServed: company.area.map(a => ({ '@type': 'City', name: a })), url: `${company.domain}/sluzby/${s.slug}/` };
   write(`sluzby/${s.slug}/`, page(c, { title: s.title, desc: s.desc, ogImg: s.img, schema: [business, svcSchema, cr.schema, faqSchema(sFaq)] }, 'sluzby/', body), { priority: '0.9' });
 });
@@ -298,14 +299,14 @@ ${cta(c, { title: `Poptejte ${s.name.charAt(0).toLowerCase() + s.name.slice(1)}.
 <section class="phero wrap">
   ${cr.html}
   <h1 class="phero__title" data-split>Realizace</h1>
-  <p class="phero__lead" data-reveal>Novostavby, rekonstrukce i jednodenní výměny rozvaděčů. U každé zakázky ukazujeme výchozí stav, řešení a výsledek.</p>
+  <p class="phero__lead" data-reveal>Novostavby, rekonstrukce i výměny rozvaděčů. U každé zakázky ukazujeme, z čeho jsme vycházeli, co jsme udělali a jak to dopadlo.</p>
   <div class="filters mono" role="group" aria-label="Filtrovat realizace" data-filters>${filters.map((f, i) => `<button type="button" aria-pressed="${i === 0}" data-f="${i === 0 ? '*' : esc(f)}">${f}</button>`).join('')}</div>
 </section>
 <section class="refs refs--all wrap">
   <div class="refs__grid">${projects.map((p, i) => projectCard(c, p, i, i === 0).replace('<a class="pcard', `<a data-scope="${esc(p.scope.join('|'))}" class="pcard`)).join('')}</div>
 </section>
 ${voices(c)}
-${cta(c, { title: 'Chcete podobný výsledek? Ozvěte se.' })}`;
+${cta(c, { title: 'Chystáte podobnou zakázku? Ozvěte se.' })}`;
   write('reference/', page(c, { title: 'Realizace a reference elektroinstalací', desc: 'Ukázky realizací Málek Elektro: elektroinstalace novostaveb, rekonstrukce bytů, výměny rozvaděčů a osvětlení na Břeclavsku.', schema: [cr.schema] }, 'reference/', body), { priority: '0.8' });
 
   projects.forEach((p, i) => {
@@ -346,23 +347,23 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
 <section class="about-hero wrap">
   <div class="about-hero__text">
     ${cr.html}
-    <h1 class="phero__title" data-split>Elektrikář, který za prací stojí jménem.</h1>
+    <h1 class="phero__title" data-split>Pod každý obvod se podepíšeme.</h1>
   </div>
   <figure class="about-hero__img" data-reveal>${pic(c, 'elektrikar', 'Elektrikář při montáži svítidla v novém interiéru', { eager: true, sizes: '(min-width: 900px) 40vw, 100vw' })}</figure>
 </section>
 <section class="statement wrap">
   <p class="label" data-reveal>Kdo jsme</p>
-  <p class="statement__text statement__text--sm" data-split>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem Jiřího Málka. Stojíme na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
+  <p class="statement__text statement__text--sm" data-split>Málek Elektro jsou tři elektrikáři z Břeclavi kolem Jiřího Málka. Elektroinstalaci děláme tak, aby se v ní vyznal každý, kdo přijde po nás.</p>
   <div class="statement__aside" data-reveal>
-    <p>Zajišťujeme kompletní elektroinstalační služby — od montáže domovních rozvaděčů přes opravy a výměny jističů, zásuvek a osvětlení až po projektovou dokumentaci DSPS a zajištění revizí. Na zakázce máte jednoho elektrikáře, se kterým se domlouváte, a podle potřeby přiloží ruku k dílu i ostatní.</p>
-    <p>Jsme tři elektrikáři. Každý má vlastní živnostenský list (OSVČ), ale nepracujeme každý sám — na zakázkách spolupracujeme. Působíme na Břeclavsku i v Brně a okolí.</p>
+    <p>Montujeme elektroinstalace, rozvaděče, zásuvky a osvětlení, opravujeme závady, zpracováváme dokumentaci DSPS a zajišťujeme revize. Domlouváte se s jedním z nás, a když je potřeba víc rukou, přidají se ostatní.</p>
+    <p>Každý máme vlastní živnostenský list, ale pracujeme jako jedna parta — na Břeclavsku, Mikulovsku, Hodonínsku i v Brně.</p>
   </div>
 </section>
 <section class="values">
   <div class="wrap">
     <header class="sec-head sec-head--inv"><p class="label">Hodnoty</p><h2 class="sec-title">Na čem<br>stavíme</h2></header>
     <ol class="values__list">
-      ${[['Odpovědnost za celek', 'Projekt, montáž i revize na jednom místě. Když něco nefunguje, víte, komu zavolat.'], ['Přesnost', 'Měříme, dokumentujeme a popisujeme. Elektroinstalace není místo pro odhady.'], ['Srozumitelnost', 'Vysvětlíme, co a proč děláme, a nabídku rozepíšeme tak, abyste jí rozuměli.'], ['Čistota', 'Chráníme podlahy i nábytek a po práci uklidíme. Jako by tam elektrikář nikdy nebyl — kromě funkční elektřiny.']].map(([t, d], i) => `<li data-reveal><span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
+      ${[['Odpovědnost za celek', 'Projekt, montáž i revize na jednom místě. Když něco nefunguje, víte, komu zavolat.'], ['Přesnost', 'Měříme, popisujeme, dokumentujeme. V elektroinstalaci se nic neodhaduje.'], ['Srozumitelnost', 'Vysvětlíme, co a proč děláme. Nabídku rozepíšeme tak, abyste jí rozuměli i bez elektrotechnického vzdělání.'], ['Pořádek', 'Podlahy a nábytek zakryjeme a po práci uklidíme. Zůstane po nás funkční elektřina, ne prach a odřezky kabelů.']].map(([t, d], i) => `<li data-reveal><span class="mono">0${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}
     </ol>
   </div>
 </section>
@@ -380,7 +381,7 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
 </section>
 ${certBlock(c)}
 ${cta(c)}`;
-  write('o-nas/', page(c, { title: 'O nás — Jiří Málek, elektrikář Břeclav', desc: `Málek Elektro vede ${company.person} z Břeclavi. Elektroinstalace, rozvaděče, DSPS a revize s odpovědností za celek.`, schema: [business, cr.schema] }, 'o-nas/', body), { priority: '0.7' });
+  write('o-nas/', page(c, { title: 'O nás — elektrikáři z Břeclavi', desc: 'Málek Elektro jsou tři elektrikáři z Břeclavi kolem Jiřího Málka. Elektroinstalace, rozvaděče, DSPS a revize s oprávněním TIČR.', schema: [business, cr.schema] }, 'o-nas/', body), { priority: '0.7' });
 }
 
 // ───────────────────────── ČASTÉ DOTAZY
@@ -411,7 +412,7 @@ ${cta(c)}`;
 <section class="phero wrap">
   ${cr.html}
   <h1 class="phero__title" data-split>Poradna</h1>
-  <p class="phero__lead" data-reveal>Praktické články o elektroinstalaci, revizích a dokumentaci. Bez zbytečné hantýrky.</p>
+  <p class="phero__lead" data-reveal>Praktické články o elektroinstalaci, revizích a dokumentaci. Bez odborné hantýrky.</p>
 </section>
 <section class="wrap">
   <a class="feature" href="${c.u(`poradna/${first.slug}/`)}" data-reveal>
@@ -421,7 +422,7 @@ ${cta(c)}`;
   <div class="posts posts--two">${rest.map(p => postCard(c, p)).join('')}</div>
 </section>
 ${cta(c)}`;
-  write('poradna/', page(c, { title: 'Poradna — elektroinstalace srozumitelně', desc: 'Články o rekonstrukci elektroinstalace, dokumentaci DSPS a revizích. Praktické rady od elektrikáře z Břeclavi.', schema: [cr.schema] }, 'poradna/', body), { priority: '0.7' });
+  write('poradna/', page(c, { title: 'Poradna — elektroinstalace srozumitelně', desc: 'Články o rekonstrukci elektroinstalace, dokumentaci DSPS a revizích. Praktické rady od elektrikářů z Břeclavi.', schema: [cr.schema] }, 'poradna/', body), { priority: '0.7' });
 
   posts.forEach(p => {
     const c = ctx(`poradna/${p.slug}/`);

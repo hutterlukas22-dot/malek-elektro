@@ -186,8 +186,8 @@ export const certBlock = (c, { id = 'opravneni' } = {}) => `<section class="cert
   <div class="cert__in wrap">
     <div class="cert__text" data-reveal>
       <p class="label">Oprávnění / TIČR</p>
-      <h2 class="sec-title">Oprávnění k montáži a opravám vyhrazených elektrických zařízení</h2>
-      <p class="cert__lead">Odbornou způsobilost ověřila Technická inspekce ČR. Oprávnění třídy E2A pokrývá zařízení do 1 kV střídavého a 1,5 kV stejnosměrného napětí včetně hromosvodů — tedy běžné elektroinstalace domů, bytů i firem.</p>
+      <h2 class="sec-title">Oprávnění od Technické inspekce ČR</h2>
+      <p class="cert__lead">K montáži a opravám vyhrazených elektrických zařízení. Třída E2A zahrnuje zařízení do 1 kV střídavého a 1,5 kV stejnosměrného napětí včetně hromosvodů — tedy elektroinstalace rodinných domů, bytů i provozoven.</p>
       <dl class="cert__dl mono">
         <div><dt>Vydala</dt><dd>Technická inspekce České republiky</dd></div>
         <div><dt>Ev. č.</dt><dd>12468/25/EZ-M,O-E2A</dd></div>
