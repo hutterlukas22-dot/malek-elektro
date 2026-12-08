@@ -41,7 +41,7 @@ export const services = [
     name: 'Elektroinstalace rodinných domů a bytů',
     short: 'Kompletní rozvody pro novostavby i byty — od rozkreslení obvodů po zapojení posledního vypínače.',
     title: 'Elektroinstalace rodinných domů a bytů | Břeclav',
-    desc: 'Kompletní elektroinstalace novostaveb rodinných domů a bytů v Břeclavi a okolí. Rozvody, rozvaděč, zásuvky, osvětlení, revize i dokumentace DSPS od jednoho elektrikáře.',
+    desc: 'Kompletní elektroinstalace novostaveb rodinných domů a bytů v Břeclavi a okolí. Rozvody, rozvaděč, zásuvky, osvětlení, revize i dokumentace DSPS na jednom místě.',
     lead: 'Nová elektroinstalace je jediná část domu, kterou po omítnutí už nikdy neuvidíte. Proto ji navrhujeme a montujeme tak, aby fungovala desítky let a šla snadno rozšířit.',
     includes: ['Rozkreslení obvodů podle dispozice a vašeho způsobu bydlení', 'Hrubé rozvody kabelů, krabice, chráničky a trasy v podlaze', 'Osazení a zapojení domovního rozvaděče', 'Kompletace: zásuvky, vypínače, svítidla a spotřebiče', 'Příprava na fotovoltaiku, wallbox nebo tepelné čerpadlo', 'Zajištění výchozí revize a podklady pro DSPS'],
     for: ['Novostavby rodinných domů', 'Byty v developerských projektech', 'Přístavby, podkroví a garáže'],
@@ -135,7 +135,7 @@ export const faq = [
   { q: 'Co je DSPS a kdy ji potřebuji?', a: 'DSPS je dokumentace skutečného provedení stavby. Zachycuje, jak byla elektroinstalace skutečně provedena, a předkládá se zejména u kontrolní prohlídky novostavby. Hodí se i pro budoucí úpravy.', cat: 'Projekt a dokumentace' },
   { q: 'Zpracujete DSPS i na instalaci, kterou jste nedělali?', a: 'Ano, po zaměření skutečného stavu. Pokud chybí fotodokumentace tras, ověříme je měřením a podle dostupných podkladů.', cat: 'Projekt a dokumentace' },
   { q: 'V jaké oblasti působíte?', a: 'Sídlíme v Břeclavi a pracujeme na Břeclavsku i v Brně a okolí — v Břeclavi, Mikulově, Valticích, Lednici, Podivíně, Hustopečích, Hodoníně a okolních obcích. U větších zakázek se domluvíme i na vzdálenějších místech.', cat: 'Cena a termíny' },
-  { q: 'Kolik vás je?', a: 'Jsme tři elektrikáři. Každý pracuje samostatně na vlastní živnostenský list (OSVČ) a na větších zakázkách spolupracujeme. Na každé zakázce se domlouváte s jedním konkrétním elektrikářem, který za ni odpovídá.', cat: 'Cena a termíny' },
+  { q: 'Kolik vás je?', a: 'Jsme tři elektrikáři. Každý má vlastní živnostenský list (OSVČ), ale na zakázkách pracujeme společně. Domlouváte se s jedním konkrétním elektrikářem, který za zakázku odpovídá, a podle potřeby přiloží ruku k dílu i ostatní.', cat: 'Cena a termíny' },
   { q: 'Jak rychle můžete přijet?', a: 'Termín závisí na aktuální vytíženosti a rozsahu zakázky. Po odeslání poptávky se vám ozveme a navrhneme nejbližší možný termín prohlídky.', cat: 'Cena a termíny' },
 ];
 

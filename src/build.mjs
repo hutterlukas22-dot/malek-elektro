@@ -100,7 +100,7 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
     <h1 class="hero__title" data-split>Elektroinstalace, kterou nebudete řešit dvakrát.</h1>
   </div>
   <div class="hero__side">
-    <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od jednoho elektrikáře. Pro rodinné domy, byty a rekonstrukce na Břeclavsku a v Brně.</p>
+    <p class="hero__lead" data-reveal>Projekt, montáž, rozvaděč i revize od party tří elektrikářů. Pro rodinné domy, byty a rekonstrukce na Břeclavsku a v Brně.</p>
     <a class="hero__cert mono" href="#opravneni" data-reveal><span>TIČR</span>Oprávnění k montáži a opravám VTZ, ev. č. 12468/25/EZ-M,O-E2A</a>
     <div class="hero__actions" data-reveal>
       <a class="btn btn--volt btn--lg" href="${c.u('kontakt/')}#poptavka">Nezávazná poptávka ${arrow()}</a>
@@ -119,10 +119,10 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
 
 <section class="statement wrap">
   <p class="label" data-reveal>Přístup</p>
-  <p class="statement__text" data-split>Jeden člověk odpovídá za celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
+  <p class="statement__text" data-split>Tři elektrikáři, jeden celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
   <figure class="statement__img" data-reveal data-parallax>${pic(c, 'elektrikar', 'Elektrikář na žebříku při montáži elektroinstalace v novém domě', { sizes: '(min-width: 960px) 34vw, 100vw' })}</figure>
   <div class="statement__aside" data-reveal>
-    <p>Málek Elektro je elektroinstalační firma <strong>${company.person}a</strong> z Břeclavi. Jsme tři elektrikáři, každý samostatně jako OSVČ, a pracujeme na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
+    <p>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem <strong>${company.person}a</strong>. Každý z nás má vlastní živnost, ale na zakázkách pracujeme společně — na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
     <a class="link" href="${c.u('o-nas/')}">Více o nás ${arrow()}</a>
   </div>
 </section>
@@ -352,10 +352,10 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
 </section>
 <section class="statement wrap">
   <p class="label" data-reveal>Kdo jsme</p>
-  <p class="statement__text statement__text--sm" data-split>Málek Elektro vede ${company.person} z Břeclavi. Firma stojí na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
+  <p class="statement__text statement__text--sm" data-split>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem ${company.person}a. Stojíme na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
   <div class="statement__aside" data-reveal>
-    <p>Zajišťujeme kompletní elektroinstalační služby — od montáže domovních rozvaděčů přes opravy a výměny jističů, zásuvek a osvětlení až po projektovou dokumentaci DSPS a zajištění revizí. Zákazník má jednoho člověka, který odpovídá za celek.</p>
-    <p>Jsme tři elektrikáři. Každý pracuje samostatně na vlastní živnostenský list (OSVČ), na větších zakázkách spolupracujeme. Působíme na Břeclavsku i v Brně a okolí.</p>
+    <p>Zajišťujeme kompletní elektroinstalační služby — od montáže domovních rozvaděčů přes opravy a výměny jističů, zásuvek a osvětlení až po projektovou dokumentaci DSPS a zajištění revizí. Na zakázce máte jednoho elektrikáře, se kterým se domlouváte, a podle potřeby přiloží ruku k dílu i ostatní.</p>
+    <p>Jsme tři elektrikáři. Každý má vlastní živnostenský list (OSVČ), ale nepracujeme každý sám — na zakázkách spolupracujeme. Působíme na Břeclavsku i v Brně a okolí.</p>
   </div>
 </section>
 <section class="values">
@@ -368,12 +368,12 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
 </section>
 <section class="facts wrap">
   <dl class="facts__card mono" data-reveal>
-    <div><dt>Firma</dt><dd>${company.name}</dd></div>
+    <div><dt>Značka</dt><dd>${company.name}</dd></div>
     <div><dt>Odpovědná osoba</dt><dd>${company.person}</dd></div>
     <div><dt>IČ</dt><dd>${company.ico}</dd></div>
     <div><dt>Sídlo</dt><dd>${company.street}, ${company.zip} ${company.city}</dd></div>
     <div><dt>Působnost</dt><dd>Břeclavsko, Mikulovsko, Hodonínsko, Brno a okolí</dd></div>
-    <div><dt>Tým</dt><dd>3 elektrikáři, každý samostatně jako OSVČ</dd></div>
+    <div><dt>Tým</dt><dd>3 elektrikáři (OSVČ), na zakázkách společně</dd></div>
     <div><dt>Oprávnění</dt><dd>TIČR 12468/25/EZ-M,O-E2A</dd></div>
   </dl>
   <figure class="facts__img" data-reveal>${pic(c, 'r-drazky-popisky', 'Vyznačené přívody pro LED osvětlení, indukci a troubu při rekonstrukci kuchyně', { sizes: '(min-width: 900px) 50vw, 100vw' })}</figure>

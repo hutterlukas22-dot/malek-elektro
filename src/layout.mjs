@@ -134,7 +134,7 @@ export function footer(c) {
         <li>${company.street}<br>${company.zip} ${company.city}</li></ul></div>
       <div><p class="label">Služby</p><ul class="ftr__list">${services.map(s => `<li><a href="${c.u(`sluzby/${s.slug}/`)}">${s.name}</a></li>`).join('')}</ul></div>
       <div><p class="label">Web</p><ul class="ftr__list">${nav.filter(n => !n.mega).map(n => `<li><a href="${c.u(n.href)}">${n.label}</a></li>`).join('')}<li><a href="${c.u('ochrana-osobnich-udaju/')}">Ochrana osobních údajů</a></li></ul></div>
-      <div><p class="label">Firma</p><ul class="ftr__list"><li>${company.person}</li><li>IČ: ${company.ico}</li><li>Působnost: Břeclavsko, Brno a okolí</li><li><a href="${c.u('o-nas/')}#opravneni">Oprávnění TIČR 12468/25/EZ-M,O-E2A</a></li></ul></div>
+      <div><p class="label">Údaje</p><ul class="ftr__list"><li>${company.person}</li><li>IČ: ${company.ico}</li><li>Působnost: Břeclavsko, Brno a okolí</li><li><a href="${c.u('o-nas/')}#opravneni">Oprávnění TIČR 12468/25/EZ-M,O-E2A</a></li></ul></div>
     </div>
     <div class="ftr__bottom mono"><span>© ${new Date().getFullYear()} Málek Elektro</span><span class="ftr__coords">48.7590° N / 16.8820° E</span><a href="#obsah" data-top>Nahoru ↑</a></div>
   </div>
