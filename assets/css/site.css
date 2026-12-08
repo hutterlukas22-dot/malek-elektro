@@ -505,7 +505,8 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .contact__list a:hover { background: var(--volt); }
 .contact__big { font: 650 clamp(1.4rem, 2vw, 2rem)/1.05 var(--f-display); font-stretch: 112%; letter-spacing: -.02em; }
 .map-band { position: relative; height: 520px; background: var(--paper-2); }
-.map-band iframe { width: 100%; height: 100%; border: 0; filter: grayscale(1) contrast(1.05); }
+.map-band__map { width: 100%; height: 100%; }
+.map-band__map .leaflet-tile-pane { filter: grayscale(1) contrast(1.05); }
 .map-band__card { position: absolute; left: var(--gut); bottom: var(--gut); background: var(--ink); color: var(--paper); padding: 1.6rem 1.8rem; display: grid; gap: .4rem; }
 .map-band__card .label { color: rgba(244, 245, 240, .5); margin: 0; }
 .map-band__card p { margin: 0 0 .8rem; font-size: .95rem; }
@@ -844,3 +845,13 @@ a.rate:hover .stars svg { animation: none; fill: var(--volt); stroke: var(--volt
 .voices__bar i::after { content: ""; position: absolute; right: 0; top: -2px; width: 6px; height: 6px; border-radius: 50%; background: var(--volt); box-shadow: 0 0 8px var(--volt); }
 .rate__foot { flex-wrap: wrap; }
 @media (max-width: 640px) { .voices__track { align-items: flex-start; } .voice--invite .voice__body { height: auto; } }
+
+/* Pin sídla na mapě Kontakt: černá kapka se symbolem z loga */
+.pin { --logo-acc: var(--volt); }
+.pin__body { position: absolute; left: 0; top: 0; width: 64px; height: 64px; background: var(--ink); color: var(--paper); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); display: grid; place-items: center; box-shadow: 0 10px 24px rgba(17, 24, 32, .35), 0 0 0 3px var(--volt); z-index: 1; }
+.pin__body .pin__sym { width: 38px; height: 28px; transform: rotate(45deg); }
+.pin__pulse { position: absolute; left: 50%; top: 100%; width: 18px; height: 8px; margin: -4px 0 0 -9px; border-radius: 50%; background: rgba(17, 24, 32, .35); }
+.pin__pulse::after { content: ""; position: absolute; inset: -10px -14px; border-radius: 50%; border: 2px solid var(--volt); opacity: 0; animation: pin-ring 2.4s ease-out infinite; }
+@keyframes pin-ring { 0% { transform: scale(.4); opacity: .9; } 100% { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pin__pulse::after { animation: none; } }
+.map-band__card { z-index: 1000; }

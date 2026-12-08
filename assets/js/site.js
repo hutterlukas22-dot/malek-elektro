@@ -108,15 +108,32 @@ document.querySelectorAll('[data-drag]').forEach(t => {
   t.addEventListener('pointermove', e => { if (down) t.scrollLeft = sl - (e.clientX - sx); });
 });
 
-// Mapa působnosti: Leaflet z cdnjs + dlaždice OpenStreetMap, načte se až při přiblížení k sekci
+// Leaflet z cdnjs (načte se jednou, až je mapa potřeba)
+let leaflet;
+const load = () => leaflet || (leaflet = new Promise((res, rej) => {
+  if (window.L) return res();
+  const css = document.createElement('link'); css.rel = 'stylesheet';
+  css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(css);
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
+  s.onload = res; s.onerror = rej; document.head.append(s);
+}));
+
+// Mapa sídla (Kontakt): vlastní černý pin se symbolem z loga
+document.querySelectorAll('[data-pin]').forEach(el => {
+  const init = async () => {
+    await load();
+    const L = window.L, { lat, lng } = JSON.parse(el.dataset.pin);
+    const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 15);
+    map.attributionControl.setPrefix(false);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    const sym = document.querySelector('[data-pin-icon]').innerHTML;
+    L.marker([lat, lng], { title: el.getAttribute('aria-label') || '', icon: L.divIcon({ className: 'pin', html: `<span class="pin__body">${sym}</span><span class="pin__pulse"></span>`, iconSize: [64, 80], iconAnchor: [32, 80] }) }).addTo(map);
+  };
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init().catch(() => {}); } }, { rootMargin: '400px' }).observe(el);
+});
+
+// Mapa působnosti: dlaždice OpenStreetMap, načte se až při přiblížení k sekci
 document.querySelectorAll('[data-map]').forEach(el => {
-  const load = () => new Promise((res, rej) => {
-    if (window.L) return res();
-    const css = document.createElement('link'); css.rel = 'stylesheet';
-    css.href = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css'; document.head.append(css);
-    const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';
-    s.onload = res; s.onerror = rej; document.head.append(s);
-  });
   const init = async () => {
     await load();
     const L = window.L, pts = JSON.parse(el.dataset.points);
