@@ -530,7 +530,8 @@ ${cta(c)}`;
   </form>
 </section>
 <section class="map-band">
-  <iframe title="Mapa — ${company.street}, ${company.city}" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.openstreetmap.org/export/embed.html?bbox=16.862%2C48.749%2C16.902%2C48.769&amp;layer=mapnik&amp;marker=${company.geo.lat}%2C${company.geo.lng}"></iframe>
+  <div class="map-band__map" data-pin='${JSON.stringify(company.geo)}' role="img" aria-label="Málek Elektro, ${company.street}, ${company.city}"></div>
+  <template data-pin-icon>${symbolSvg('pin__sym')}</template>
   <div class="map-band__card mono"><span class="label">Sídlo</span><p>${company.street}<br>${company.zip} ${company.city}</p><a class="link" href="https://mapy.cz/zakladni?q=${encodeURIComponent(company.street + ', ' + company.city)}" target="_blank" rel="noopener">Navigovat ${arrow()}</a></div>
 </section>
 <script src="${c.u('assets/js/form.js')}?v=1" defer></script>`;
