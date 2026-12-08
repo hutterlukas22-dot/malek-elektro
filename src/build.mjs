@@ -59,7 +59,24 @@ const rateCard = (c, { name, note, url, logo }) => {
 const voices = c => `<section class="voices wrap" id="hodnoceni">
   <header class="sec-head"><p class="label">Reference / Co říkají klienti</p><h2 class="sec-title">Slovo<br>od klientů</h2></header>
   <div class="voices__grid">
-    <div class="voices__list">${testimonials.map(t => voice(c, t)).join('')}</div>
+    <div class="voices__carousel" data-carousel>
+      <div class="voices__track" tabindex="0" aria-label="Reference klientů">
+        ${testimonials.map(t => voice(c, t)).join('')}
+        <div class="voice voice--invite">
+          <div class="voice__body">
+            <p class="voice__q voice__q--invite"><span>Tady může být<br>vaše reference.</span></p>
+            <p class="voice__invite-text">Dělali jsme pro vás? Napište nám pár vět, jak jste byli spokojení — rádi je tu zveřejníme.</p>
+            <a class="link" href="mailto:${company.email}?subject=${encodeURIComponent('Reference pro web')}">Poslat referenci ${arrow()}</a>
+          </div>
+        </div>
+      </div>
+      <div class="voices__nav">
+        <button type="button" class="voices__btn" data-prev aria-label="Předchozí reference">${arrow('arr arr--back')}</button>
+        <span class="mono voices__count"><b data-cur>01</b> / ${String(testimonials.length + 1).padStart(2, '0')}</span>
+        <span class="voices__bar" aria-hidden="true"><i data-bar></i></span>
+        <button type="button" class="voices__btn" data-next aria-label="Další reference">${arrow()}</button>
+      </div>
+    </div>
     <aside class="voices__rate" data-reveal>
       <p class="label">Hodnocení</p>
       <h3>Další recenze najdete na Firmy.cz a Googlu</h3>

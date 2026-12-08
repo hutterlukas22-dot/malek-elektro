@@ -138,3 +138,25 @@ document.querySelectorAll('[data-map]').forEach(el => {
   };
   new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { o.disconnect(); init().catch(() => {}); } }, { rootMargin: '400px' }).observe(el);
 });
+
+// Carousel referencí: posun šipkami, swipe/scroll-snap, počítadlo a ukazatel postupu
+document.querySelectorAll('[data-carousel]').forEach(car => {
+  const track = car.querySelector('.voices__track');
+  const slides = [...track.children];
+  const prev = car.querySelector('[data-prev]'), next = car.querySelector('[data-next]');
+  const cur = car.querySelector('[data-cur]'), bar = car.querySelector('[data-bar]');
+  const idx = () => Math.round(track.scrollLeft / track.clientWidth);
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(slides.length - 1, i)) * track.clientWidth });
+  const update = () => {
+    const i = idx();
+    cur.textContent = String(i + 1).padStart(2, '0');
+    bar.style.setProperty('--p', (i + 1) / slides.length);
+    prev.disabled = i <= 0; next.disabled = i >= slides.length - 1;
+  };
+  prev.addEventListener('click', () => go(idx() - 1));
+  next.addEventListener('click', () => go(idx() + 1));
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); } });
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+  addEventListener('resize', update);
+  update();
+});
