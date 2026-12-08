@@ -46,9 +46,16 @@ const voice = (c, t) => `<figure class="voice" data-reveal>
     ${t.project ? `<a class="link" href="${c.u(`reference/${t.project}/`)}">Fotky z realizace ${arrow()}</a>` : ''}
   </div>
 </figure>`;
-const rateCard = (name, note, url) => url
-  ? `<a class="rate" href="${url}" target="_blank" rel="noopener"><span class="rate__name">${name}</span><span class="rate__note">${note}</span>${arrow()}</a>`
-  : `<div class="rate rate--soon"><span class="rate__name">${name}</span><span class="rate__note">Profil právě zakládáme</span></div>`;
+// loga služeb s recenzemi: Firmy.cz = jejich oficiální ikona, Google = standardní „G“
+const GOOGLE_G = '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg>';
+const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>';
+const stars = () => `<span class="stars" aria-hidden="true">${Array.from({ length: 5 }, (_, i) => `<i style="--i:${i}">${STAR}</i>`).join('')}</span>`;
+const rateCard = (c, { name, note, url, logo }) => {
+  const mark = `<span class="rate__logo">${logo === 'google' ? GOOGLE_G : `<img src="${c.u('assets/img/ext/firmy-cz.png')}" alt="" width="56" height="56">`}</span>`;
+  return url
+    ? `<a class="rate" href="${url}" target="_blank" rel="noopener">${mark}<span class="rate__name">${name}</span><span class="rate__note">${note}</span>${arrow()}<span class="rate__foot">${stars()}<span class="rate__cta mono">Napsat hodnocení</span></span></a>`
+    : `<div class="rate rate--soon">${mark}<span class="rate__name">${name}</span><span class="rate__note">${note}</span><span class="rate__foot">${stars()}<span class="rate__cta mono">Profil právě zakládáme</span></span></div>`;
+};
 const voices = c => `<section class="voices wrap" id="hodnoceni">
   <header class="sec-head"><p class="label">Reference / Co říkají klienti</p><h2 class="sec-title">Slovo<br>od klientů</h2></header>
   <div class="voices__grid">
@@ -58,8 +65,8 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
       <h3>Další recenze najdete na Firmy.cz a Googlu</h3>
       <p>Byli jste s námi spokojeni? Pár slov tam pomůže dalším lidem z okolí najít elektrikáře, kterému můžou věřit.</p>
       <div class="voices__links">
-        ${rateCard('Firmy.cz', 'Recenze na Firmy.cz a Mapy.cz', company.profiles.firmy)}
-        ${rateCard('Google', 'Recenze na Mapách Google', company.profiles.google)}
+        ${rateCard(c, { name: 'Firmy.cz', note: 'Recenze na Firmy.cz a Mapy.cz', url: company.profiles.firmy, logo: 'firmy' })}
+        ${rateCard(c, { name: 'Google', note: 'Recenze na Mapách Google', url: company.profiles.google, logo: 'google' })}
       </div>
     </aside>
   </div>

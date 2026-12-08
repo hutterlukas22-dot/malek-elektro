@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { company, services, nav } from './data.mjs';
 
 const logo = JSON.parse(readFileSync(new URL('./logo-inline.json', import.meta.url), 'utf8'));
-export const VERSION = '6';
+export const VERSION = '7';
 
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
