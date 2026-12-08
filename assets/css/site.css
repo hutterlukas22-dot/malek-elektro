@@ -164,9 +164,9 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .hero__trace path { fill: none; vector-effect: non-scaling-stroke; }
 .hero__wire { stroke: var(--ink); stroke-width: 1.5; opacity: .55; }
 /* proud: rozmazaná svítící tečka běží po vodiči rovnoměrně dokola */
-.hero__dot { stroke: var(--volt); stroke-width: 9; stroke-linecap: round; stroke-dasharray: .004 .996; stroke-dashoffset: 0; filter: drop-shadow(0 0 1.5px rgba(17, 24, 32, .55)) drop-shadow(0 0 6px rgba(197, 250, 53, .95)); animation: current 3.2s linear infinite; }
+.hero__dot { stroke: var(--volt); stroke-width: 7; stroke-linecap: round; stroke-dasharray: .07 2; stroke-dashoffset: .07; filter: drop-shadow(0 0 1.5px rgba(17, 24, 32, .55)) drop-shadow(0 0 6px rgba(197, 250, 53, .95)); animation: zap 2.2s infinite; }
 .hero__dot--halo { stroke-width: 26; opacity: .45; filter: blur(5px); }
-@keyframes current { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -1; } }
+@keyframes zap { 0% { stroke-dashoffset: .07; animation-timing-function: cubic-bezier(.55, 0, .35, 1); } 26%, 100% { stroke-dashoffset: -1; } }
 @media (prefers-reduced-motion: reduce) { .hero__dot { animation: none; opacity: 0; } }
 .hero__spec { list-style: none; margin: 2rem 0 0; padding: 1.2rem 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .7rem 1rem; border-top: 1px solid var(--line); }
 .hero__spec li { display: flex; gap: .6rem; color: var(--ink); }
@@ -338,9 +338,8 @@ body.menu-open .hdr__logo { color: var(--paper); }
 .cta__trace path { stroke-width: 1.5; }
 .cta__trace .flow { filter: drop-shadow(0 0 4px rgba(197, 250, 53, .7)); }
 /* svítící záblesky běžící po vodičích (jako na úvodu) */
-.cta__comet { fill: none; stroke: #E9FFB0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .07 .93; stroke-dashoffset: .07; vector-effect: non-scaling-stroke; filter: blur(1px); animation: comet var(--dur, 6s) linear var(--del, 0s) infinite; }
+.cta__comet { fill: none; stroke: #E9FFB0; stroke-width: 3; stroke-linecap: round; stroke-dasharray: .07 2; stroke-dashoffset: .07; vector-effect: non-scaling-stroke; filter: blur(1px); animation: zap var(--dur, 2.4s) var(--del, 0s) infinite; }
 .cta__comet--halo { stroke: var(--volt); stroke-width: 14; opacity: .55; filter: blur(7px); }
-@keyframes comet { from { stroke-dashoffset: .07; } to { stroke-dashoffset: -1; } }
 @media (prefers-reduced-motion: reduce) { .cta__comet { display: none; } }
 .cta .label { color: rgba(244, 245, 240, .5); }
 .cta__title { font-size: clamp(2rem, 3.8vw, 4rem); max-width: 18ch; margin-bottom: 2.4rem; color: var(--paper); }
