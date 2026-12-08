@@ -122,7 +122,7 @@ const voices = c => `<section class="voices wrap" id="hodnoceni">
   <p class="statement__text" data-split>Tři elektrikáři, jeden celý obvod — od prvního výkresu po revizní zprávu. Bez přehazování odpovědnosti mezi řemeslníky.</p>
   <figure class="statement__img" data-reveal data-parallax>${pic(c, 'elektrikar', 'Elektrikář na žebříku při montáži elektroinstalace v novém domě', { sizes: '(min-width: 960px) 34vw, 100vw' })}</figure>
   <div class="statement__aside" data-reveal>
-    <p>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem <strong>${company.person}a</strong>. Každý z nás má vlastní živnost, ale na zakázkách pracujeme společně — na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
+    <p>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem <strong>Jiřího Málka</strong>. Každý z nás má vlastní živnost, ale na zakázkách pracujeme společně — na Břeclavsku i v Brně. Navrhujeme, montujeme a dokumentujeme elektroinstalace tak, aby byly bezpečné, přehledné a připravené na budoucnost — fotovoltaiku, tepelné čerpadlo i nabíjení auta.</p>
     <a class="link" href="${c.u('o-nas/')}">Více o nás ${arrow()}</a>
   </div>
 </section>
@@ -352,7 +352,7 @@ ${cta(c, { title: 'Plánujete podobnou zakázku?' })}`;
 </section>
 <section class="statement wrap">
   <p class="label" data-reveal>Kdo jsme</p>
-  <p class="statement__text statement__text--sm" data-split>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem ${company.person}a. Stojíme na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
+  <p class="statement__text statement__text--sm" data-split>Za Málek Elektro jsou tři elektrikáři z Břeclavi kolem Jiřího Málka. Stojíme na jednoduchém principu: elektroinstalace má být bezpečná, přehledná a zdokumentovaná tak, aby se v ní vyznal každý, kdo po nás přijde.</p>
   <div class="statement__aside" data-reveal>
     <p>Zajišťujeme kompletní elektroinstalační služby — od montáže domovních rozvaděčů přes opravy a výměny jističů, zásuvek a osvětlení až po projektovou dokumentaci DSPS a zajištění revizí. Na zakázce máte jednoho elektrikáře, se kterým se domlouváte, a podle potřeby přiloží ruku k dílu i ostatní.</p>
     <p>Jsme tři elektrikáři. Každý má vlastní živnostenský list (OSVČ), ale nepracujeme každý sám — na zakázkách spolupracujeme. Působíme na Břeclavsku i v Brně a okolí.</p>
